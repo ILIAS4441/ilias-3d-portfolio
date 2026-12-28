@@ -395,6 +395,7 @@
             let currentProj = null;
 
             function renderTip() {
+                if (!guideText || !guideLabel) return;
                 const list = lang === 'bn' ? tipsBn : tipsEn;
                 guideText.textContent = list[tipIdx % list.length];
                 guideLabel.textContent = lang === 'bn' ? 'স্মার্ট গাইড' : 'Smart Guide';
@@ -413,25 +414,28 @@
             document.querySelectorAll('[data-proj]').forEach(btn => {
                 btn.addEventListener('click', () => renderDrawer(projects[Number(btn.dataset.proj)]));
             });
-            document.getElementById('ilias-drawer-close').addEventListener('click', () => {
-                drawer.style.right = '-380px';
+            document.getElementById('ilias-drawer-close')?.addEventListener('click', () => {
+                if (drawer) drawer.style.right = '-380px';
             });
-            document.getElementById('ilias-hire-btn').addEventListener('click', () => {
-                document.getElementById('ilias-hire-modal').style.display = 'flex';
+            document.getElementById('ilias-hire-btn')?.addEventListener('click', () => {
+                const modal = document.getElementById('ilias-hire-modal');
+                if (modal) modal.style.display = 'flex';
             });
-            document.getElementById('ilias-controls-btn').addEventListener('click', () => {
-                document.getElementById('ilias-controls-modal').style.display = 'flex';
+            document.getElementById('ilias-controls-btn')?.addEventListener('click', () => {
+                const modal = document.getElementById('ilias-controls-modal');
+                if (modal) modal.style.display = 'flex';
             });
-            document.getElementById('ilias-lang-btn').addEventListener('click', () => {
+            document.getElementById('ilias-lang-btn')?.addEventListener('click', () => {
                 lang = lang === 'bn' ? 'en' : 'bn';
                 renderTip();
-                if (currentProj && drawer.style.right === '16px') renderDrawer(currentProj);
-                document.getElementById('ilias-hire-desc').textContent = lang === 'bn'
+                if (currentProj && drawer && drawer.style.right === '16px') renderDrawer(currentProj);
+                const hireDesc = document.getElementById('ilias-hire-desc');
+                if (hireDesc) hireDesc.textContent = lang === 'bn'
                     ? 'যেকোনো Web, Mobile বা AI Automation প্রজেক্টের জন্য সরাসরি যোগাযোগ করুন।'
                     : 'Reach out directly for any Web, Mobile, or AI Automation project.';
             });
-            document.getElementById('ilias-voice-btn').addEventListener('click', () => {
-                if (!('speechSynthesis' in window)) return;
+            document.getElementById('ilias-voice-btn')?.addEventListener('click', () => {
+                if (!('speechSynthesis' in window) || !guideText) return;
                 window.speechSynthesis.cancel();
                 const u = new SpeechSynthesisUtterance(guideText.textContent);
                 u.lang = lang === 'bn' ? 'bn-BD' : 'en-US';
