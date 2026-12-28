@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My 3D Project World — Interactive Portfolio</title>
+    <meta
+      name="description"
+      content="Explore an interactive low-poly 3D portfolio village featuring five project houses: Website Development, Mobile App Development, AI & Automation, Video Editing & Animation, and Graphic Design."
+    />
+    <meta property="og:title" content="My 3D Project World — Interactive Portfolio" />
+    <meta
+      property="og:description"
+      content="An interactive 3D miniature village portfolio built with Three.js and GSAP."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "My 3D Project World",
+        "description": "Interactive 3D portfolio village showcasing Website, Mobile App, AI, Video, and Graphic Design projects."
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen" role="status" aria-live="polite">
+      <div class="loading-card">
+        <div class="loading-emblem" aria-hidden="true">
+          <div class="house-roof"></div>
+          <div class="house-body"></div>
+        </div>
+        <h1>My 3D Project World</h1>
+        <p id="loading-status">Building miniature village...</p>
+        <div class="progress-track">
+          <div id="loading-bar" class="progress-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3D Viewport -->
+    <div id="canvas-container" class="canvas-container" aria-label="Interactive 3D Portfolio Village"></div>
+
+    <!-- Top HUD -->
+    <header class="hud-top">
+      <div class="brand-badge">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <div>
+          <span class="brand-title">My 3D Project World</span>
+          <span class="brand-sub">Click a house or drag to explore</span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="open-explorer-btn" class="hud-btn" type="button" aria-label="Browse all projects">
+          <span aria-hidden="true">📂</span>
+          <span>All Projects</span>
+        </button>
+        <select id="quality-select" class="hud-btn hud-select" aria-label="Graphics quality">
+          <option value="auto">Quality: Auto</option>
+          <option value="high">Quality: High</option>
+          <option value="medium">Quality: Medium</option>
+          <option value="low">Quality: Low</option>
+        </select>
+        <button id="toggle-theme-btn" class="hud-btn" type="button" aria-label="Toggle Day or Night mode">
+          <span id="theme-icon" aria-hidden="true">🌙</span>
+          <span id="theme-label">Night</span>
+        </button>
+        <button id="reset-camera-btn" class="hud-btn" type="button" aria-label="Reset camera view">
+          <span aria-hidden="true">↺</span>
+          <span>Reset View</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Selected House Preview Card -->
+    <aside id="house-card" class="house-card" aria-live="polite" hidden>
+      <button id="close-card-btn" class="card-close" type="button" aria-label="Close house preview">×</button>
+      <div class="card-header">
+        <span id="card-badge" class="card-badge">Category</span>
+        <span id="card-accent-dot" class="card-accent-dot" aria-hidden="true"></span>
+      </div>
+      <h2 id="card-title">House Name</h2>
+      <p id="card-tagline" class="card-tagline"></p>
+      <p id="card-description" class="card-description"></p>
+      <div class="card-footer">
+        <span class="phase-note">Phase 3 · Interactive Doors</span>
+        <div class="card-actions">
+          <button id="card-enter-btn" class="card-action-btn" type="button">🚪 Enter House</button>
+          <button id="card-journey-btn" class="card-action-btn card-action-secondary" type="button">🚗 Drive</button>
+          <button id="card-reset-btn" class="card-action-btn card-action-secondary" type="button">Back</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Journey Controls Bar -->
+    <div id="journey-bar" class="journey-bar" aria-live="polite">
+      <span id="journey-status" class="journey-status">Select a house &amp; start journey</span>
+      <div class="journey-btns">
+        <button id="start-journey-btn" class="j-btn j-btn-primary" type="button">▶ Start Journey</button>
+        <button id="pause-journey-btn" class="j-btn" type="button" hidden>⏸ Pause</button>
+        <button id="reset-journey-btn" class="j-btn" type="button">↺ Reset</button>
+      </div>
+    </div>
+
+    <!-- Bottom Quick-Select Navigation -->
+    <nav id="house-nav" class="house-nav" aria-label="Project Houses">
+      <!-- Populated dynamically from src/data/houses.js -->
+    </nav>
+
+    <!-- Interior HUD (Phase 3) -->
+    <div id="interior-hud" class="interior-hud" hidden>
+      <div class="interior-top">
+        <div class="brand-badge">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <div>
+            <span id="interior-house-name" class="brand-title">House Interior</span>
+            <span class="brand-sub">Click glowing screens or browse gallery</span>
+          </div>
+        </div>
+        <div class="hud-actions">
+          <button id="interior-reset-cam-btn" class="hud-btn" type="button">↺ Reset Room</button>
+          <button id="exit-house-btn" class="hud-btn j-btn-primary" type="button">← Exit House</button>
+        </div>
+      </div>
+
+      <aside class="interior-gallery-panel" aria-label="Project Gallery">
+        <h3>Projects</h3>
+        <div id="project-gallery-list" class="project-gallery-list"></div>
+      </aside>
+    </div>
+
+    <!-- Project Details Panel -->
+    <aside id="project-details-panel" class="project-details-panel" aria-live="polite" hidden>
+      <button id="pd-close-btn" class="card-close" type="button" aria-label="Close project details">×</button>
+      <span id="pd-category" class="card-badge">Category</span>
+      <h2 id="pd-title">Project Title</h2>
+      <p id="pd-description" class="card-description"></p>
+      <ul id="pd-features" class="pd-features" hidden></ul>
+      <div id="pd-media" class="pd-media" hidden></div>
+      <div id="pd-tools" class="pd-tools"></div>
+      <div id="pd-links" class="card-actions"></div>
+      <div class="pd-nav">
+        <button id="pd-prev-btn" class="j-btn" type="button" hidden>← Prev</button>
+        <button id="pd-next-btn" class="j-btn" type="button" hidden>Next →</button>
+      </div>
+    </aside>
+
+    <!-- Phase 4 Dynamic 2D Project Explorer Overlay -->
+    <section id="project-explorer" class="project-explorer" hidden></section>
+
+    <!-- WebGL Fallback Navigation -->
+    <section id="webgl-fallback" class="webgl-fallback" hidden>
+      <div class="fallback-inner">
+        <h1>My 3D Project World</h1>
+        <p class="fallback-subtitle">
+          WebGL is not available on this device or browser. You can still browse all five project departments below.
+        </p>
+        <div id="fallback-grid" class="fallback-grid"></div>
+      </div>
+    </section>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

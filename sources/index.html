@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MD ILIAS HOSSAIN</title>
+
+    <meta name="description" content="MD ILIAS HOSSAIN's portfolio — AI Automation & Full-Stack Developer">
+
+    <meta itemprop="name" content="MD ILIAS HOSSAIN">
+    <meta itemprop="description" content="MD ILIAS HOSSAIN's portfolio — AI Automation & Full-Stack Developer">
+    <meta itemprop="image" content="/social/share-image.png">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="MD ILIAS HOSSAIN">
+    <meta name="twitter:description" content="MD ILIAS HOSSAIN's portfolio — AI Automation & Full-Stack Developer">
+    <meta name="twitter:image" content="/social/share-image.png">
+
+    <meta property="og:site_name" content="MD ILIAS HOSSAIN">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://github.com/ILIAS4441">
+    <meta property="og:title" content="MD ILIAS HOSSAIN">
+    <meta property="og:description" content="MD ILIAS HOSSAIN's portfolio — AI Automation & Full-Stack Developer">
+    <meta property="og:image" content="/social/share-image.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Nunito:wght@400;700;900&display=block" rel="stylesheet">
+    
+    <link rel="stylesheet" href="./style/index.styl">
+
+    <link rel="icon" type="image/png" href="/favicons/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicons/favicon.svg" loading="lazy" />
+    <link rel="shortcut icon" href="/favicons/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="MD ILIAS HOSSAIN" />
+    <link rel="manifest" href="/favicons/site.webmanifest" />
+
+    <link rel="preload" href="/respawns/respawnsReferences-compressed.glb" as="fetch" crossorigin>
+    <link rel="preload" href="/behindTheScene/stars.ktx" as="fetch" crossorigin>
+    <link rel="preload" href="/intro/sound.ktx" as="fetch" crossorigin>
+    <link rel="preload" href="/palette.ktx" as="fetch" crossorigin>
+    
+    <!-- Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JMSN30BQ5J"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', '%VITE_ANALYTICS_TAG%');
+    </script>
+</head>
+<body>
+
+    <!-- Welcome Popup -->
+    <div id="ilias-welcome-popup" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(15,15,20,0.72);backdrop-filter:blur(6px);font-family:'Nunito',sans-serif;">
+        <div style="background:#1c1b22;color:#ffffff;border:2px solid rgba(255,255,255,0.18);border-radius:18px;padding:32px 36px;max-width:460px;width:90%;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,0.55);">
+            <div style="font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#38bdf8;margin-bottom:8px;font-weight:700;">স্বাগতম • Welcome</div>
+            <h1 style="margin:0 0 10px;font-size:32px;font-weight:900;line-height:1.15;color:#ffffff;">MD ILIAS HOSSAIN</h1>
+            <p style="margin:0 0 14px;font-size:15px;color:#e2e8f0;font-weight:700;">AI Automation &amp; Full-Stack Developer</p>
+            <p style="margin:0 0 24px;font-size:14px;line-height:1.6;color:#cbd5e1;">বাংলাদেশ ভিত্তিক Web, Mobile ও AI Workflow Automation ডেভেলপার। গাড়ি চালিয়ে আমার প্রজেক্টগুলো ঘুরে দেখুন!</p>
+            <button onclick="document.getElementById('ilias-welcome-popup').style.display='none'" style="background:#ff6b35;color:#ffffff;border:none;border-radius:10px;padding:12px 28px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 6px 20px rgba(255,107,53,0.4);">শুরু করুন • Explore</button>
+        </div>
+    </div>
+
+    <!-- Minimal Name Badge -->
+    <div id="ilias-quick-nav" style="position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:9990;background:rgba(18,18,26,0.82);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.16);border-radius:999px;padding:6px 16px;font-family:'Nunito',sans-serif;box-shadow:0 8px 28px rgba(0,0,0,0.4);">
+        <span style="color:#ffffff;font-weight:900;font-size:13px;letter-spacing:0.8px;">MD ILIAS HOSSAIN</span>
+    </div>
+    <div id="ilias-dots-menu" style="position:absolute;inset:0;z-index:50;display:none;flex-direction:column;background:#1e1c24;padding:16px 20px;overflow-y:auto;font-family:'Nunito',sans-serif;box-sizing:border-box;">
+        <!-- Mind Map View -->
+        <div id="ilias-panel-list" style="display:flex;flex-direction:column;gap:8px;min-height:100%;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <div class="title" style="margin:0;font-size:24px;">Project Mind Map</div>
+                <button id="ilias-lang-btn" class="ilias-nav-btn" style="background:rgba(56,189,248,0.18);color:#7dd3fc;padding:4px 10px;font-size:11px;">বাংলা / EN</button>
+            </div>
+            <!-- Root Node -->
+            <div style="text-align:center;background:rgba(56,189,248,0.16);border:1.5px solid #38bdf8;color:#e0f2fe;border-radius:10px;padding:6px 10px;font-size:12px;font-weight:900;letter-spacing:0.4px;">
+                MD ILIAS HOSSAIN (ILIAS4441)
+            </div>
+            <!-- Branches -->
+            <div style="border-left:2px solid rgba(56,189,248,0.45);margin-left:14px;padding-left:12px;display:flex;flex-direction:column;gap:7px;">
+                <div>
+                    <div style="font-size:11px;font-weight:800;color:#60a5fa;margin-bottom:4px;">├─ 🛍️ E-Commerce &amp; Business</div>
+                    <div style="display:flex;flex-wrap:wrap;gap:5px;padding-left:12px;">
+                        <button data-inproj="0" class="ilias-nav-btn" style="font-size:11.5px;padding:4px 9px;">Shoili Fashion</button>
+                        <button data-inproj="1" class="ilias-nav-btn" style="font-size:11.5px;padding:4px 9px;">Coffee Shop</button>
+                        <button data-inproj="5" class="ilias-nav-btn" style="font-size:11.5px;padding:4px 9px;">prakriti.com</button>
+                    </div>
+                </div>
+                <div>
+                    <div style="font-size:11px;font-weight:800;color:#a78bfa;margin-bottom:4px;">├─ 🤖 Automation &amp; AI</div>
+                    <div style="display:flex;flex-wrap:wrap;gap:5px;padding-left:12px;">
+                        <button data-inproj="2" class="ilias-nav-btn" style="font-size:11.5px;padding:4px 9px;">Facebook Automation</button>
+                    </div>
+                </div>
+                <div>
+                    <div style="font-size:11px;font-weight:800;color:#34d399;margin-bottom:4px;">├─ 🏥 Healthcare</div>
+                    <div style="display:flex;flex-wrap:wrap;gap:5px;padding-left:12px;">
+                        <button data-inproj="3" class="ilias-nav-btn" style="font-size:11.5px;padding:4px 9px;">Shasthosathi</button>
+                    </div>
+                </div>
+                <div>
+                    <div style="font-size:11px;font-weight:800;color:#fbbf24;margin-bottom:4px;">└─ 🌐 Web &amp; Education</div>
+                    <div style="display:flex;flex-wrap:wrap;gap:5px;padding-left:12px;">
+                        <button data-inproj="4" class="ilias-nav-btn" style="font-size:11.5px;padding:4px 9px;">School</button>
+                    </div>
+                </div>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:auto;padding-top:6px;">
+                <a id="ilias-detail-live" href="https://github.com/ILIAS4441" target="_blank" rel="noreferrer" class="ilias-nav-btn" style="flex:1;text-align:center;text-decoration:none;padding:8px 10px;border-radius:10px;background:rgba(56,189,248,0.22);color:#7dd3fc;font-weight:800;">🐙 GitHub Profile</a>
+                <button id="ilias-hire-btn" class="ilias-nav-btn" style="flex:1;padding:8px 10px;border-radius:10px;background:#ff6b35;color:#fff;font-weight:800;">Hire Me • যোগাযোগ</button>
+            </div>
+        </div>
+        <!-- README.md-style Project Detail View -->
+        <div id="ilias-panel-detail" style="display:none;flex-direction:column;gap:8px;min-height:100%;">
+            <button id="ilias-panel-back" class="ilias-nav-btn" style="align-self:flex-start;padding:4px 10px;border-radius:8px;font-size:11.5px;">← Back to Mind Map</button>
+            <div style="background:rgba(0,0,0,0.28);border:1px solid rgba(255,255,255,0.12);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:7px;">
+                <div style="font-size:10.5px;color:#94a3b8;font-family:monospace;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:4px;">📄 README.md</div>
+                <div id="ilias-detail-cat" style="font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:#38bdf8;font-weight:800;"></div>
+                <h2 id="ilias-detail-title" style="margin:0;font-size:21px;font-weight:900;color:#fff;"></h2>
+                <p id="ilias-detail-desc" style="margin:0;font-size:12.5px;line-height:1.5;color:#cbd5e1;"></p>
+                <div id="ilias-detail-tags"></div>
+                <div style="font-size:11px;color:#e2e8f0;font-weight:800;margin-top:2px;">Overview / Structure:</div>
+                <pre id="ilias-detail-readme" style="margin:0;background:rgba(15,15,22,0.75);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:8px 10px;font-size:11px;color:#7dd3fc;line-height:1.45;white-space:pre-wrap;font-family:monospace;"></pre>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:auto;">
+                <a id="ilias-detail-live" href="https://github.com/ILIAS4441" target="_blank" rel="noreferrer" class="ilias-nav-btn" style="flex:1;text-align:center;text-decoration:none;padding:8px 10px;border-radius:10px;background:rgba(56,189,248,0.22);color:#7dd3fc;font-weight:800;">🐙 GitHub Profile</a>
+                <button onclick="document.getElementById('ilias-hire-modal').style.display='flex';" class="ilias-nav-btn" style="flex:1;padding:8px 10px;border-radius:10px;background:#ff6b35;color:#fff;font-weight:800;">Request Demo</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        (function () {
+            const menu = document.getElementById('ilias-dots-menu');
+            const listView = document.getElementById('ilias-panel-list');
+            const detailView = document.getElementById('ilias-panel-detail');
+            const dCat = document.getElementById('ilias-detail-cat');
+            const dTitle = document.getElementById('ilias-detail-title');
+            const dDesc = document.getElementById('ilias-detail-desc');
+            const dTags = document.getElementById('ilias-detail-tags');
+            const dReadme = document.getElementById('ilias-detail-readme');
+            const inProjects = [
+                {
+                    title: 'Shoili Fashion',
+                    cat: 'E-Commerce',
+                    descBn: 'আধুনিক ফ্যাশন ই-কমার্স ওয়েব অ্যাপ্লিকেশন।',
+                    descEn: 'Modern fashion e-commerce web application.',
+                    tags: ['TypeScript', 'E-Commerce'],
+                    liveUrl: 'https://shoili-fashion-222t.vercel.app/',
+                    readme: '• Live: https://shoili-fashion-222t.vercel.app/\n• Product catalog & categories\n• Cart & checkout flow\n• Status: Live'
+                },
+                {
+                    title: 'Coffee Shop',
+                    cat: 'Business / Retail',
+                    descBn: 'কফি শপ ও রিটেইল বিজনেস ম্যানেজমেন্ট ওয়েবসাইট।',
+                    descEn: 'Coffee shop & retail business web application.',
+                    tags: ['TypeScript', 'Retail'],
+                    liveUrl: 'https://copy-shop-one.vercel.app',
+                    readme: '• Live: https://copy-shop-one.vercel.app\n• Menu & order management\n• Responsive modern UI\n• Status: Live'
+                },
+                {
+                    title: 'Facebook Automation',
+                    cat: 'Automation / AI',
+                    descBn: 'Python দিয়ে তৈরি AI ও Facebook ওয়ার্কফ্লো অটোমেশন সলিউশন।',
+                    descEn: 'Python-powered AI & Facebook workflow automation.',
+                    tags: ['Python', 'AI Automation'],
+                    readme: '• Automated workflow scripts\n• AI-assisted posting & replies\n• Status: Active (Private Repo)'
+                },
+                {
+                    title: 'Shasthosathi',
+                    cat: 'Healthcare App',
+                    descBn: '৬৪ জেলা ও ৯৯৯ জরুরি সেবাসহ স্বাস্থ্যসেবা মোবাইল অ্যাপ।',
+                    descEn: 'Healthcare mobile app covering 64 districts & 999 emergency.',
+                    tags: ['Dart', 'Flutter'],
+                    readme: '• 64 districts healthcare directory\n• Emergency 999 quick access\n• Status: Active (Private Repo)'
+                },
+                {
+                    title: 'School',
+                    cat: 'Education / Web',
+                    descBn: 'শিক্ষা প্রতিষ্ঠানের জন্য তৈরি ওয়েব পোর্টাল।',
+                    descEn: 'Web portal built for educational institutions.',
+                    tags: ['HTML', 'Web'],
+                    readme: '• Notices, info & portal pages\n• Clean fast static web layout\n• Status: Active (Private Repo)'
+                },
+                {
+                    title: 'prakriti.com',
+                    cat: 'E-Commerce / Full-Stack',
+                    descBn: 'প্রাকৃতিক পণ্যের ফুল-স্ট্যাক ই-কমার্স প্ল্যাটফর্ম।',
+                    descEn: 'Full-stack e-commerce platform for natural products.',
+                    tags: ['TypeScript', 'Vite', 'Node.js'],
+                    readme: '• Full-stack Vite + Node.js app\n• Storefront & order workflow\n• Status: Active (Private Repo)'
+                }
+            ];
+            let panelLang = 'bn';
+            let activeIdx = null;
+            function showDetail(idx) {
+                activeIdx = idx;
+                const p = inProjects[idx];
+                if (!p) return;
+                dCat.textContent = p.cat;
+                dTitle.textContent = p.title;
+                dDesc.textContent = panelLang === 'bn' ? p.descBn : p.descEn;
+                dTags.innerHTML = p.tags.map(t => `<span class="ilias-badge">${t}</span>`).join('');
+                dReadme.textContent = p.readme;
+                const liveBtn = document.getElementById('ilias-detail-live');
+                if (liveBtn) {
+                    if (p.liveUrl) {
+                        liveBtn.href = p.liveUrl;
+                        liveBtn.textContent = '🌐 Live Website';
+                    } else {
+                        liveBtn.href = 'https://github.com/ILIAS4441';
+                        liveBtn.textContent = '🐙 GitHub Profile';
+                    }
+                }
+                listView.style.display = 'none';
+                detailView.style.display = 'flex';
+            }
+            window.iliasOpenProject = function (idx) {
+                mountInsideMenu();
+                const outerMenu = document.querySelector('.js-menu');
+                if (outerMenu && !outerMenu.classList.contains('is-displayed')) {
+                    const trigger = document.querySelector('.js-menu-trigger');
+                    if (trigger) trigger.click();
+                }
+                if (menu) {
+                    menu.style.display = 'flex';
+                    showDetail(idx);
+                }
+            };
+            menu.querySelectorAll('[data-inproj]').forEach(b => b.addEventListener('click', () => showDetail(Number(b.dataset.inproj))));
+            document.getElementById('ilias-panel-back').addEventListener('click', () => {
+                activeIdx = null;
+                detailView.style.display = 'none';
+                listView.style.display = 'flex';
+            });
+            document.getElementById('ilias-lang-btn').addEventListener('click', () => {
+                panelLang = panelLang === 'bn' ? 'en' : 'bn';
+                if (activeIdx !== null) showDetail(activeIdx);
+            });
+            function mountInsideMenu() {
+                const contents = document.querySelector('.js-contents');
+                if (contents && menu.parentElement !== contents) {
+                    contents.style.position = contents.style.position || 'relative';
+                    contents.appendChild(menu);
+                }
+            }
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', mountInsideMenu);
+            } else {
+                mountInsideMenu();
+            }
+            document.addEventListener('click', (e) => {
+                if (e.target.closest('.js-navigation-item')) {
+                    menu.style.display = 'none';
+                }
+            });
+        })();
+    </script>
+    <style>
+        .ilias-nav-btn{border:none;color:#f1f5f9;font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,0.08);cursor:pointer;transition:background .15s,transform .1s;}
+        .ilias-nav-btn:hover{background:rgba(255,255,255,0.2);transform:translateY(-1px);}
+        .ilias-modal-backdrop{position:fixed;inset:0;z-index:99990;display:none;align-items:center;justify-content:center;background:rgba(10,10,16,0.7);backdrop-filter:blur(6px);font-family:'Nunito',sans-serif;}
+        .ilias-modal-card{background:#1c1b24;color:#f8fafc;border:1px solid rgba(255,255,255,0.18);border-radius:18px;padding:26px 28px;max-width:430px;width:92%;box-shadow:0 24px 60px rgba(0,0,0,0.6);position:relative;}
+        .ilias-close-x{position:absolute;top:12px;right:14px;background:none;border:none;color:#94a3b8;font-size:22px;cursor:pointer;line-height:1;}
+        .ilias-badge{display:inline-block;background:rgba(56,189,248,0.16);color:#38bdf8;border:1px solid rgba(56,189,248,0.35);padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;margin-right:5px;margin-top:4px;}
+        .ilias-ctrl-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.08);font-size:13px;}
+        .ilias-key{background:rgba(255,255,255,0.12);padding:2px 8px;border-radius:6px;font-weight:800;font-size:12px;color:#38bdf8;}
+    </style>
+
+    <!-- Project Quick-Drawer -->
+    <aside id="ilias-proj-drawer" style="position:fixed;top:68px;right:-380px;z-index:9995;width:340px;max-width:92vw;background:rgba(24,23,32,0.95);backdrop-filter:blur(12px);color:#f8fafc;border:1px solid rgba(255,255,255,0.16);border-radius:16px;padding:20px 22px;font-family:'Nunito',sans-serif;box-shadow:0 20px 50px rgba(0,0,0,0.55);transition:right .25s ease;">
+        <button id="ilias-drawer-close" class="ilias-close-x">×</button>
+        <div id="ilias-drawer-cat" style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#38bdf8;font-weight:800;margin-bottom:4px;"></div>
+        <h2 id="ilias-drawer-title" style="margin:0 0 8px;font-size:22px;font-weight:900;"></h2>
+        <p id="ilias-drawer-desc" style="margin:0 0 12px;font-size:13.5px;line-height:1.55;color:#cbd5e1;"></p>
+        <div id="ilias-drawer-tags" style="margin-bottom:16px;"></div>
+        <a id="ilias-drawer-link" href="#" target="_blank" rel="noreferrer" style="display:inline-block;background:#ff6b35;color:#fff;text-decoration:none;font-weight:800;font-size:13px;padding:9px 18px;border-radius:10px;">View on GitHub →</a>
+    </aside>
+
+    <!-- Hire Me / Contact Modal -->
+    <div id="ilias-hire-modal" class="ilias-modal-backdrop">
+        <div class="ilias-modal-card">
+            <button class="ilias-close-x" onclick="document.getElementById('ilias-hire-modal').style.display='none'">×</button>
+            <div style="font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:#ff6b35;font-weight:800;margin-bottom:4px;">Contact • যোগাযোগ</div>
+            <h2 id="ilias-hire-title" style="margin:0 0 8px;font-size:24px;font-weight:900;">Let's Work Together!</h2>
+            <p id="ilias-hire-desc" style="margin:0 0 18px;font-size:13.5px;color:#cbd5e1;line-height:1.5;">যেকোনো Web, Mobile বা AI Automation প্রজেক্টের জন্য সরাসরি যোগাযোগ করুন।</p>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+                <a href="mailto:mdiliashossain8493@gmail.com" style="background:rgba(255,255,255,0.08);color:#f8fafc;text-decoration:none;padding:10px 14px;border-radius:10px;font-weight:700;font-size:13.5px;">📧 mdiliashossain8493@gmail.com</a>
+                <a href="https://github.com/ILIAS4441" target="_blank" rel="noreferrer" style="background:rgba(255,255,255,0.08);color:#f8fafc;text-decoration:none;padding:10px 14px;border-radius:10px;font-weight:700;font-size:13.5px;">🐙 github.com/ILIAS4441</a>
+                <a href="https://www.linkedin.com/in/md-ilias-hossain-4ba871449/" target="_blank" rel="noreferrer" style="background:rgba(255,255,255,0.08);color:#f8fafc;text-decoration:none;padding:10px 14px;border-radius:10px;font-weight:700;font-size:13.5px;">💼 LinkedIn Profile</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Controls Cheat-Sheet Modal -->
+    <div id="ilias-controls-modal" class="ilias-modal-backdrop">
+        <div class="ilias-modal-card">
+            <button class="ilias-close-x" onclick="document.getElementById('ilias-controls-modal').style.display='none'">×</button>
+            <div style="font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:#38bdf8;font-weight:800;margin-bottom:4px;">Cheat-Sheet</div>
+            <h2 style="margin:0 0 12px;font-size:22px;font-weight:900;">⌨️ Controls • কন্ট্রোল</h2>
+            <div class="ilias-ctrl-row"><span class="ilias-key">WASD / Arrows</span><span>Drive • গাড়ি চালান</span></div>
+            <div class="ilias-ctrl-row"><span class="ilias-key">SHIFT</span><span>Boost • স্পিড বাড়ান</span></div>
+            <div class="ilias-ctrl-row"><span class="ilias-key">SPACE</span><span>Jump • লাফ</span></div>
+            <div class="ilias-ctrl-row"><span class="ilias-key">M</span><span>Map • ম্যাপ</span></div>
+            <div class="ilias-ctrl-row"><span class="ilias-key">R</span><span>Respawn • আটকে গেলে</span></div>
+            <div class="ilias-ctrl-row"><span class="ilias-key">ENTER</span><span>Interact • ওপেন</span></div>
+            <div class="ilias-ctrl-row"><span class="ilias-key">H</span><span>Honk • হর্ন</span></div>
+            <div class="ilias-ctrl-row" style="border-bottom:none;"><span class="ilias-key">L</span><span>Mute Audio • সাউন্ড</span></div>
+        </div>
+    </div>
+
+    <!-- Minimal Guide Removal: kept clean original UI -->
+
+    <script>
+        (function () {
+            const projects = [
+                {
+                    title: 'Shoili Fashion',
+                    cat: 'E-Commerce',
+                    descBn: 'আধুনিক ফ্যাশন ই-কমার্স ওয়েব অ্যাপ্লিকেশন।',
+                    descEn: 'Modern fashion e-commerce web application.',
+                    tags: ['TypeScript', 'E-Commerce'],
+                    url: 'https://github.com/ILIAS4441/Shoili-Fashion'
+                },
+                {
+                    title: 'Coffee Shop',
+                    cat: 'Business / Retail',
+                    descBn: 'কফি শপ ও রিটেইল বিজনেস ম্যানেজমেন্ট ওয়েবসাইট।',
+                    descEn: 'Coffee shop & retail business web application.',
+                    tags: ['TypeScript', 'Retail'],
+                    url: 'https://github.com/ILIAS4441/COPY-SHOP'
+                },
+                {
+                    title: 'Facebook Automation',
+                    cat: 'Automation / AI',
+                    descBn: 'Python দিয়ে তৈরি AI ও Facebook ওয়ার্কফ্লো অটোমেশন সলিউশন।',
+                    descEn: 'Python-powered AI & Facebook workflow automation.',
+                    tags: ['Python', 'AI Automation'],
+                    url: 'https://github.com/ILIAS4441/facebook-automation'
+                },
+                {
+                    title: 'Shasthosathi',
+                    cat: 'Healthcare App',
+                    descBn: '৬৪ জেলা ও ৯৯৯ জরুরি সেবাসহ স্বাস্থ্যসেবা মোবাইল অ্যাপ।',
+                    descEn: 'Healthcare mobile app covering 64 districts & 999 emergency.',
+                    tags: ['Dart', 'Flutter'],
+                    url: 'https://github.com/ILIAS4441/Shasthosathi'
+                },
+                {
+                    title: 'School',
+                    cat: 'Education / Web',
+                    descBn: 'শিক্ষা প্রতিষ্ঠানের জন্য তৈরি ওয়েব পোর্টাল।',
+                    descEn: 'Web portal built for educational institutions.',
+                    tags: ['HTML', 'Web'],
+                    url: 'https://github.com/ILIAS4441/school'
+                },
+                {
+                    title: 'prakriti.com',
+                    cat: 'E-Commerce / Full-Stack',
+                    descBn: 'প্রাকৃতিক পণ্যের ফুল-স্ট্যাক ই-কমার্স প্ল্যাটফর্ম।',
+                    descEn: 'Full-stack e-commerce platform for natural products.',
+                    tags: ['TypeScript', 'Vite', 'Node.js'],
+                    url: 'https://github.com/ILIAS4441/prakriti.com'
+                }
+            ];
+
+            const tipsBn = [
+                'স্যার, উপরের মেনুবার থেকে এক ক্লিকেই সব ৬টি প্রজেক্ট দেখতে পারবেন!',
+                'WASD বা Arrow কী দিয়ে গাড়ি চালান। Shift চাপলে Boost হবে!',
+                'স্যার, ম্যাপ দেখতে চাইলে কী-বোর্ডে M চাপুন।',
+                'গাড়ি আটকে গেলে R চাপুন — সাথে সাথে Respawn হয়ে যাবে!',
+                'যোগাযোগ করতে ডানপাশের Hire Me বাটনে ক্লিক করুন!'
+            ];
+            const tipsEn = [
+                'Click any project in the top menu bar to view its details instantly!',
+                'Drive with WASD or Arrow keys. Hold Shift to boost!',
+                'Press M anytime to open the world map.',
+                'Stuck somewhere? Press R to respawn right away!',
+                'Click "Hire Me" on the top bar to get in touch!'
+            ];
+
+            let lang = 'bn';
+            let tipIdx = 0;
+
+            const guideText = document.getElementById('ilias-guide-text');
+            const guideLabel = document.getElementById('ilias-guide-label');
+            const drawer = document.getElementById('ilias-proj-drawer');
+            const drawerCat = document.getElementById('ilias-drawer-cat');
+            const drawerTitle = document.getElementById('ilias-drawer-title');
+            const drawerDesc = document.getElementById('ilias-drawer-desc');
+            const drawerTags = document.getElementById('ilias-drawer-tags');
+            const drawerLink = document.getElementById('ilias-drawer-link');
+            let currentProj = null;
+
+            function renderTip() {
+                const list = lang === 'bn' ? tipsBn : tipsEn;
+                guideText.textContent = list[tipIdx % list.length];
+                guideLabel.textContent = lang === 'bn' ? 'স্মার্ট গাইড' : 'Smart Guide';
+            }
+
+            function renderDrawer(p) {
+                currentProj = p;
+                drawerCat.textContent = p.cat;
+                drawerTitle.textContent = p.title;
+                drawerDesc.textContent = lang === 'bn' ? p.descBn : p.descEn;
+                drawerTags.innerHTML = p.tags.map(t => `<span class="ilias-badge">${t}</span>`).join('');
+                drawerLink.href = p.url;
+                drawer.style.right = '16px';
+            }
+
+            document.querySelectorAll('[data-proj]').forEach(btn => {
+                btn.addEventListener('click', () => renderDrawer(projects[Number(btn.dataset.proj)]));
+            });
+            document.getElementById('ilias-drawer-close').addEventListener('click', () => {
+                drawer.style.right = '-380px';
+            });
+            document.getElementById('ilias-hire-btn').addEventListener('click', () => {
+                document.getElementById('ilias-hire-modal').style.display = 'flex';
+            });
+            document.getElementById('ilias-controls-btn').addEventListener('click', () => {
+                document.getElementById('ilias-controls-modal').style.display = 'flex';
+            });
+            document.getElementById('ilias-lang-btn').addEventListener('click', () => {
+                lang = lang === 'bn' ? 'en' : 'bn';
+                renderTip();
+                if (currentProj && drawer.style.right === '16px') renderDrawer(currentProj);
+                document.getElementById('ilias-hire-desc').textContent = lang === 'bn'
+                    ? 'যেকোনো Web, Mobile বা AI Automation প্রজেক্টের জন্য সরাসরি যোগাযোগ করুন।'
+                    : 'Reach out directly for any Web, Mobile, or AI Automation project.';
+            });
+            document.getElementById('ilias-voice-btn').addEventListener('click', () => {
+                if (!('speechSynthesis' in window)) return;
+                window.speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(guideText.textContent);
+                u.lang = lang === 'bn' ? 'bn-BD' : 'en-US';
+                window.speechSynthesis.speak(u);
+            });
+
+            setInterval(() => {
+                tipIdx = (tipIdx + 1) % tipsBn.length;
+                renderTip();
+            }, 9000);
+        })();
+    </script>
+
+    <div class="js-fonts-loader fonts-loader">
+        <div class="font nunito" data-font="400 20px Nunito"> </div>
+        <div class="font amatic-sc" data-font="700 20px 'Amatic SC'"> </div>
+        <div class="font pally" data-font="500 20px Pally-Medium"> </div>
+    </div>
+    
+    <div class="game">
+
+        <canvas class="js-canvas"></canvas>
+
+        <!-- Touch buttons -->
+        <div class="js-touch-buttons touch-buttons">
+            <div class="js-overlay overlay"></div>
+            <div class="list">
+                <button data-name="interact" class="js-button interact">Interact</button>
+                <button data-name="unstuck" class="js-button unstuck">Unstuck</button>
+                <button data-name="previous" class="js-button previous"></button>
+                <button data-name="next" class="js-button next"></button>
+                <button data-name="open" class="js-button open"></button>
+                <button data-name="close" class="js-button close"></button>
+            </div>
+        </div>
+
+        <!-- Menu trigger -->
+        <button class="js-menu-trigger menu-trigger">
+            <div class="button-inner">
+                <div class="icon-container">
+                    <div class="icon">
+                        <div class="line"></div>
+                        <div class="line"></div>
+                        <div class="line"></div>
+                    </div>
+                </div>
+            </div>
+        </button>
+
+        <!-- Map trigger -->
+        <button class="js-map-trigger map-trigger">
+            <div class="button-inner">
+                <div class="icon-container">
+                    <img class="map-icon" src="ui/map.svg" loading="lazy">
+                </div>
+            </div>
+        </button>
+
+        <!-- Menu -->
+        <div class="js-menu menu">
+
+            <div class="inner">
+
+                <button class="js-close close">
+                    <div class="button-inner">
+                        <div class="icon-container">
+                            <img class="icon is-default" src="ui/close.svg" loading="lazy">
+                            <span class="icon is-xbox">A</span>
+                        </div>
+                    </div>
+                </button>
+
+                <div class="js-navigation navigation">
+
+                    <!-- Intro -->
+                    <button class="js-navigation-item item" data-name="home">
+                        <div class="button-inner">
+                            <div class="icon-container">
+                                <img src="ui/home.svg" loading="lazy">
+                            </div>
+                        </div>
+                    </button>
+
+                    <!-- Intro -->
+                    <button class="js-navigation-item item" data-name="options">
+                        <div class="button-inner">
+                            <div class="icon-container">
+                                <img src="ui/gear.svg" loading="lazy">
+                            </div>
+                        </div>
+                    </button>
+
+                    <!-- Controls -->
+                    <button class="js-navigation-item item" data-name="controls">
+                        <div class="button-inner">
+                            <div class="icon-container">
+                                <img src="ui/controls/gamepad.svg" loading="lazy">
+                            </div>
+                        </div>
+                    </button>
+
+                    <!-- Achievements -->
+                    <button class="js-navigation-item item" data-name="achievements">
+                        <div class="button-inner">
+                            <div class="icon-container">
+                                <img src="ui/medal.svg" loading="lazy">
+                            </div>
+                        </div>
+                    </button>
+
+                    <!-- Circuit -->
+                    <button class="js-navigation-item item" data-name="circuit">
+                        <div class="button-inner">
+                            <div class="icon-container">
+                                <img src="ui/wheel.svg" loading="lazy">
+                            </div>
+                        </div>
+                    </button>
+
+                    <!-- Whispers -->
+                    <button class="js-navigation-item item" data-name="whispers">
+                        <div class="button-inner">
+                            <div class="icon-container">
+                                <img src="ui/whispers/whisper-fill.svg" loading="lazy">
+                            </div>
+                        </div>
+                    </button>
+
+                    <!-- Behind the scene -->
+                    <button class="js-navigation-item item" data-name="behindTheScene">
+                        <div class="button-inner">
+                            <div class="icon-container">
+                                <img src="ui/question.svg" loading="lazy">
+                            </div>
+                        </div>
+                    </button>
+
+                    <!-- Ilias Quick Projects (Three-Dot) -->
+                    <button class="item" type="button" title="Projects & Hire Me" onclick="const m=document.getElementById('ilias-dots-menu');m.style.display=m.style.display==='flex'?'none':'flex';">
+                        <div class="button-inner">
+                            <div class="icon-container" style="color:#ffffff;font-size:24px;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;">
+                                ⋮
+                            </div>
+                        </div>
+                    </button>
+                </div>
+
+                <div class="container">
+
+                    <div class="previews js-previews">
+
+                        <!-- Intro -->
+                        <div class="js-preview preview home-preview">
+                            <img class="background" src="ui/previews/home.webp" loading="lazy" draggable="false">
+                        </div>
+
+                        <!-- Options -->
+                        <div class="js-preview preview options-preview">
+                            <img class="background" src="ui/previews/options.webp" loading="lazy" draggable="false">
+                        </div>
+
+                        <!-- Controls -->
+                        <div class="js-preview preview controls-preview">
+                            <img class="background" src="ui/previews/controls.webp" loading="lazy" draggable="false">
+                        </div>
+
+                        <!-- Achievements -->
+                        <div class="js-preview preview achievements-preview">
+                            <img class="background" src="ui/previews/achievements.webp" loading="lazy" draggable="false">
+                        </div>
+
+                        <!-- Circuit -->
+                        <div class="js-preview preview circuit-preview">
+                            <img class="background" src="ui/previews/circuit.webp" loading="lazy" draggable="false">
+                        </div>
+
+                        <!-- Whispers -->
+                        <div class="js-preview preview whispers-preview">
+                            <img class="background" src="ui/previews/whispers.webp" loading="lazy" draggable="false">
+                            <div class="js-preview-message message title"> <span class="js-text text" contenteditable="">Your message here</span><div class="js-flag flag"></div> </div>
+                        </div>
+
+                        <!-- Behind the scene -->
+                        <div class="js-preview preview behindTheScene-preview">
+                            <img class="background" src="ui/previews/behindTheScene.webp" loading="lazy" draggable="false">
+                        </div>
+
+                    </div>
+
+                    <div class="contents js-contents">
+                        <!-- Intro -->
+                        <div class="js-content content home-content">
+                            <div class="content-inner">
+                                <div class="title">MD ILIAS HOSSAIN</div>
+                                <p class="text">স্বাগতম! (Welcome!)</p>
+                                <p class="text">আমি <strong>MD ILIAS HOSSAIN</strong> — একজন <strong>AI Automation & Full-Stack Developer</strong> (Bangladesh)।</p>
+                                <p class="text">আমি TypeScript, Python, Dart, Flutter, React, Node.js এবং n8n দিয়ে Web, Mobile ও Workflow Automation সলিউশন তৈরি করি।</p>
+                                <p class="text">গাড়ি চালিয়ে পুরো ওয়ার্ল্ড ঘুরে আমার প্রজেক্টগুলো দেখুন! Drive around to explore my projects & discover the secrets of this world.</p>
+                            </div>
+                        </div>
+
+                        <!-- Options -->
+                        <div class="js-content content options-content">
+                            <div class="content-inner">
+                                <div class="title">Options</div>
+                                <table class="options">
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                Audio 
+                                            </td>
+                                            <td>
+                                                <button class="js-audio-toggle audio-toggle button is-small has-tooltip">
+                                                    <div class="tooltip">Toggles sound</div>
+                                                    <img class="icon icon-audio audio-on" src="ui/audio/audioOn.svg" loading="lazy">
+                                                    <img class="icon icon-audio audio-off" src="ui/audio/audioOff.svg" loading="lazy">
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                Quality 
+                                            </td>
+                                            <td>
+                                                <button class="js-quality-toggle quality-toggle button is-small has-tooltip">
+                                                    <div class="tooltip">Toggles some effects</div>
+                                                    <span>Low</span>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                I'm stuck!
+                                            </td>
+                                            <td>
+                                                <button class="js-respawn button is-small has-tooltip">
+                                                    <div class="tooltip">Teleports you to the closest respawn</div>
+                                                    Respawn
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                Reset
+                                            </td>
+                                            <td>
+                                                <button class="js-reset button is-small has-tooltip">
+                                                    <div class="tooltip">Resets every object</div>
+                                                    Reset
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                Renderer
+                                            </td>
+                                            <td>
+                                                <button class="js-renderer button is-small is-disabled is-success has-tooltip">
+                                                    <div class="js-tooltip tooltip">Best for performance</div>
+                                                    <span>WebGPU</span>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                Server
+                                            </td>
+                                            <td>
+                                                <button class="js-server button is-small is-disabled has-tooltip">
+                                                    <div class="js-tooltip tooltip"></div>
+                                                    <span>Pending</span>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Controls -->
+                        <div class="js-content content controls-content">
+                            <div class="content-inner">
+                                <div class="js-tabs tabs">
+                                    <div class="js-tabs-navigation tabs-navigation">
+                                        <button class="js-tabs-navigation-item tab" data-tabs-name="mouse-keyboard">
+                                            <div class="active-background"></div>
+                                            <span class="icon-container">
+                                                <span class="icon icon-mouse-keyboard"></span>
+                                            </span>
+                                            <span class="label">Mouse Keyboard</span>
+                                        </button>
+                                        <button class="js-tabs-navigation-item tab" data-tabs-name="touch">
+                                            <div class="active-background"></div>
+                                            <span class="icon-container">
+                                                <span class="icon icon-touch"></span>
+                                            </span>
+                                            <span class="label">Mobile Tablet</span>
+                                        </button>
+                                        <button class="js-tabs-navigation-item tab" data-tabs-name="gamepad">
+                                            <div class="active-background"></div>
+                                            <span class="icon-container">
+                                                <span class="icon icon-gamepad"></span>
+                                            </span>
+                                            <span class="label">Gamepad</span>
+                                        </button>
+                                    </div>
+                                    <div class="js-tabs-content text text-small tabs-content">
+
+                                        <!-- Mouse / Keyboard -->
+                                        <div class="js-tabs-content-item tabs-content-item mouse-keyboard" data-tabs-name="mouse-keyboard" data-tabs-default>
+                                            <div class="js-tabs-content-inner list">
+                                                <table>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td><span class="key">WASD</span> or <span class="key">ARROWS</span></td>
+                                                            <td>Move around</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">SHIFT</span></td>
+                                                            <td>Boost</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">CTRL LEFT</span> or <span class="key">B</span></td>
+                                                            <td>Brake</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">SPACE</span></td>
+                                                            <td>Jump</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">ENTER</span></td>
+                                                            <td>Interact</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">M</span></td>
+                                                            <td>Map</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">L</span></td>
+                                                            <td>Mute</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">T</span></td>
+                                                            <td>Post a whisper</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">R</span></td>
+                                                            <td>Respawn</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">NUM KEYS</span>/<span class="key">NUM PAD</span></td>
+                                                            <td>Activate hydraulics</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">LEFT CLICK (DRAG)</span></td>
+                                                            <td>Move camera</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">H</span></td>
+                                                            <td>Honk</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+
+                                        <!-- Mobile / Tablet -->
+                                        <div class="js-tabs-content-item tabs-content-item touch" data-tabs-name="touch">
+                                            <div class="js-tabs-content-inner list">
+                                                <table>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td><span class="key">One finger</span></td>
+                                                            <td>Move the car</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">Two fingers</span></td>
+                                                            <td>Move camera / zoom</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">Tap (on the car)</span></td>
+                                                            <td>Jump</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+
+                                        <!-- Gamepad -->
+                                        <div class="js-tabs-content-item tabs-content-item gamepad" data-tabs-name="gamepad">
+                                            <div class="js-tabs-content-inner list">
+                                            
+                                                <table>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td>
+                                                                <span class="is-gamepad-button is-xbox key">B</span>
+                                                                <span class="is-gamepad-button is-playstation is-icon circle"></span>
+                                                            </td>
+                                                            <td>Boost</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>
+                                                                <span class="is-gamepad-button is-xbox key">Y</span>
+                                                                <span class="is-gamepad-button is-playstation is-icon triangle"></span>
+                                                            </td>
+                                                            <td>Jump</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>
+                                                                <span class="is-gamepad-button is-xbox key">X</span>
+                                                                <span class="is-gamepad-button is-playstation is-icon square"></span>
+                                                            </td>
+                                                            <td>Brake</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>
+                                                                <span class="is-gamepad-button is-xbox key">A</span>
+                                                                <span class="is-gamepad-button is-playstation is-icon cross"></span>
+                                                            </td>
+                                                            <td>Interact / Exit</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>
+                                                                <span class="is-gamepad-button is-xbox key">LT</span>
+                                                                <span class="is-gamepad-button is-playstation key">L2</span>
+                                                            </td>
+                                                            <td>Accelerate</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>
+                                                                <span class="is-gamepad-button is-xbox key">RT</span>
+                                                                <span class="is-gamepad-button is-playstation key">R2</span>
+                                                            </td>
+                                                            <td>Backward accelerate</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>
+                                                                <span class="is-gamepad-button is-xbox key">LB / RB</span>
+                                                                <span class="is-gamepad-button is-playstation key">L1 / R1</span>
+                                                            </td>
+                                                            <td>Hydraulics</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">Joystick Left</span></td>
+                                                            <td>Turn wheels</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">Joystick Left (press)</span></td>
+                                                            <td>Honk</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">Joystick Right</span></td>
+                                                            <td>Move camera</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">Joystick Right (press)</span></td>
+                                                            <td>Zoom in/out</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">Select</span></td>
+                                                            <td>Reset</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">Start</span></td>
+                                                            <td>Pause</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Achievements -->
+                        <div class="js-content content achievements-content">
+                            <div class="content-inner">
+                                <div class="title">Achievements</div>
+                                <div class="js-global-progress global-progress">
+                                    <span class="ratio"><span class="js-current current"></span> / <span class="js-total total"></span></span>
+                                    <span class="js-time time">2h 30min 15s</span>
+                                </div>
+                                <div class="rewards-container">
+                                    <div class="title">Rewards</div>
+                                    <div class="rewards">
+                                        <button class="js-reward reward has-tooltip" data-name="red" data-default>
+                                            <div class="js-tooltip tooltip">Unlock at <strong></strong></div>
+                                            <img class="picture" src="ui/achievements/rewards/red.webp" loading="lazy">
+                                            <div class="lock">
+                                                <img class="lock-icon" src="ui/lock.svg" loading="lazy">
+                                            </div>
+                                        </button>
+                                        <button class="js-reward reward has-tooltip is-locked" data-name="orange">
+                                            <div class="js-tooltip tooltip">Unlock at <strong></strong></div>
+                                            <img class="picture" src="ui/achievements/rewards/orange.webp" loading="lazy">
+                                            <div class="lock">
+                                                <img class="lock-icon" src="ui/lock.svg" loading="lazy">
+                                            </div>
+                                        </button>
+                                        <button class="js-reward reward has-tooltip is-locked" data-name="white">
+                                            <div class="js-tooltip tooltip">Unlock at <strong></strong></div>
+                                            <img class="picture" src="ui/achievements/rewards/white.webp" loading="lazy">
+                                            <div class="lock">
+                                                <img class="lock-icon" src="ui/lock.svg" loading="lazy">
+                                            </div>
+                                        </button>
+                                        <button class="js-reward reward has-tooltip is-locked" data-name="black">
+                                            <div class="js-tooltip tooltip">Unlock at <strong></strong></div>
+                                            <img class="picture" src="ui/achievements/rewards/black.webp" loading="lazy">
+                                            <div class="lock">
+                                                <img class="lock-icon" src="ui/lock.svg" loading="lazy">
+                                            </div>
+                                        </button>
+                                        <button class="js-reward reward has-tooltip is-locked" data-name="flames">
+                                            <div class="js-tooltip tooltip">Unlock at <strong></strong></div>
+                                            <img class="picture" src="ui/achievements/rewards/flames.webp" loading="lazy">
+                                            <div class="lock">
+                                                <img class="lock-icon" src="ui/lock.svg" loading="lazy">
+                                            </div>
+                                        </button>
+                                        <button class="js-reward reward has-tooltip is-locked" data-name="abyssal">
+                                            <div class="js-tooltip tooltip">Unlock at <strong></strong></div>
+                                            <img class="picture" src="ui/achievements/rewards/abyssal.webp" loading="lazy">
+                                            <div class="lock">
+                                                <img class="lock-icon" src="ui/lock.svg" loading="lazy">
+                                            </div>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="js-items items"></div>
+
+                                <div class="horizontal-group">
+                                
+                                    <button class="js-button-reset button button-reset">
+                                        Reset achievements
+                                    </button>
+                                    
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Circuit -->
+                        <div class="js-content content circuit-content">
+                            <div class="content-inner">
+                                <div class="title">Circuit</div>
+                                
+                                <p class="offline-element text text-danger">
+                                    <img src="ui/warning.svg" loading="lazy" alt="" class="icon"> Server currently offline. Scores can't be saved.
+                                </p>
+
+                                <div class="js-leaderboard-container leaderboard-container has-no-score">
+                                    <div class="no-score">No score yet today</div>
+                                    <table class="js-leaderboard leaderboard online-element">
+                                        <tbody>
+                                        </tbody>
+                                    
+                                    </table>
+
+                                    <p class="online-element reset">
+                                        Resets in <span class="js-reset-time reset-time"></span>
+                                    </p>
+
+                                </div>
+
+                                <div class="js-racing-buttons racing-buttons horizontal-group">
+                                
+                                    <button class="js-button-restart button">
+                                        <svg class="icon icon-restart" width="20" height="24" viewBox="0 0 20 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M17 5L10 10V6C5.58172 6 2 9.58172 2 14C2 18.4183 5.58172 22 10 22C14.4183 22 18 18.4183 18 14H20C20 19.5228 15.5228 24 10 24C4.47715 24 0 19.5228 0 14C0 8.47715 4.47715 4 10 4V0L17 5Z" fill="#ffffff"/>
+                                        </svg>
+                                        Restart
+                                    </button>
+                                
+                                    <button class="js-button-end button">
+                                        <svg class="icon icon-flag" class="none" width="23" height="20" viewBox="0 0 23 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M0.551758 1.7258C6.55166 -2.27398 11.0001 3.40978 19 1.40953L23 13.4096C15.5952 15.2611 11.6175 10.2589 6.30859 12.6762L8.44824 19.0941L6.55176 19.7269L0.551758 1.7258ZM5.26562 2.00328C4.68209 2.01685 4.07959 2.11674 3.42871 2.37242L6.16309 10.5746C7.17704 10.2014 8.1765 10.0274 9.17188 10.0043C10.8337 9.96566 12.395 10.3531 13.7764 10.7299C15.9783 11.3304 17.9741 11.9562 20.3564 11.806L17.6533 3.69664C13.9491 4.17921 11.0237 3.21654 8.72363 2.58922C7.3553 2.21603 6.29108 1.97952 5.26562 2.00328Z" fill="#ffffff"/>
+                                        </svg>
+                                        End
+                                    </button>
+                                
+                                    <button class="js-button-controls button">
+                                        <svg class="icon icon-controller" width="34" height="22" viewBox="0 0 34 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M24.9901 0C27.2187 0 29.1912 1.98468 30.0877 3.96582C30.9844 5.94795 33.3919 15.0915 33.9373 17.4551C34.4824 19.8185 30.7556 22.1815 26.5741 22.1816C24.3923 19.6363 22.2847 16.7432 19.8465 15H14.2235C11.7707 16.7432 9.6507 19.6363 7.4559 22.1816C3.24927 22.1816 -0.494655 19.8185 0.053558 17.4551C0.602246 15.0917 3.02451 5.94816 3.9266 3.96582C4.82847 1.98469 6.81257 0.000114396 9.05453 0H24.9901ZM8.85532 2.01074C8.38039 2.06286 7.8363 2.30078 7.27133 2.77344C6.62835 3.31144 6.08313 4.05636 5.74692 4.79492C5.3762 5.61 4.5895 8.20768 3.78403 11.1035C3.19639 13.2162 2.63705 15.345 2.28207 16.7588L2.0018 17.9072C1.9553 18.1081 1.96994 18.5603 2.69711 19.124C3.29365 19.5864 5.2646 20.0018 6.56332 20.1357C6.88401 19.7496 7.20912 19.3522 7.54086 18.9434C8.08227 18.2761 8.64694 17.5798 9.22153 16.9062C10.36 15.5716 11.6783 14.3885 13.1112 13.3701L13.6307 13H20.534L21.0555 13.373C22.4808 14.3921 23.7002 15.5757 24.8319 16.9102C25.4031 17.5837 25.9636 18.2811 26.5018 18.9482C26.83 19.3551 27.1523 19.7504 27.4696 20.1348C28.7512 20 30.7095 19.5872 31.2987 19.1279C32.0175 18.5673 32.0359 18.1133 31.9881 17.9053L31.7098 16.7559C31.3569 15.3419 30.8007 13.2132 30.2166 11.1006C29.4159 8.20421 28.6341 5.60492 28.2655 4.79004C27.9309 4.05089 27.3888 3.30754 26.7508 2.77051C26.1096 2.23085 25.4989 2 24.9901 2H9.05453L8.85532 2.01074ZM12.0096 7H14.0096V9H12.0096V11H10.0096V9H8.00961V7H10.0096V5H12.0096V7ZM24.0096 11H22.0096V9H24.0096V11ZM22.0096 9H20.0096V7H22.0096V9ZM26.0096 9H24.0096V7H26.0096V9ZM24.0096 7H22.0096V5H24.0096V7Z" fill="#ffffff"/>
+                                        </svg>
+                                        Controls
+                                    </button>
+                                    
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Whispers -->
+                        <div class="js-content content whispers-content">
+                            <div class="content-inner">
+                                <div class="title">Leave a whisper</div>
+                                <p class="text">Whispers are messages left by visitors.</p>
+                                <p class="text text-small text-faded">
+                                    - Everyone can see them<br />
+                                    - New whispers remove old ones (max 30)<br />
+                                    - One whisper per user<br />
+                                    - Choose a flag<br />
+                                    - No slur!<br />
+                                    - Max 30 characters
+                                </p>
+                                <p class="offline-element text text-danger">
+                                    <img src="ui/warning.svg" loading="lazy" alt="" class="icon"> Server currently offline
+                                </p>
+                                <form class="js-input-group input-group is-message" action="#">
+                                    <div class="js-input-flag input-flag">
+                                        <div class="js-flag-button flag-button">
+                                            <img class="js-flag flag" src="ui/flags/fr.webp" loading="lazy">
+                                            <svg class="none" width="23" height="20" viewBox="0 0 23 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M0.551758 1.7258C6.55166 -2.27398 11.0001 3.40978 19 1.40953L23 13.4096C15.5952 15.2611 11.6175 10.2589 6.30859 12.6762L8.44824 19.0941L6.55176 19.7269L0.551758 1.7258ZM5.26562 2.00328C4.68209 2.01685 4.07959 2.11674 3.42871 2.37242L6.16309 10.5746C7.17704 10.2014 8.1765 10.0274 9.17188 10.0043C10.8337 9.96566 12.395 10.3531 13.7764 10.7299C15.9783 11.3304 17.9741 11.9562 20.3564 11.806L17.6533 3.69664C13.9491 4.17921 11.0237 3.21654 8.72363 2.58922C7.3553 2.21603 6.29108 1.97952 5.26562 2.00328Z" fill="white"/>
+                                            </svg>
+                                        </div>
+
+                                        <div class="js-flag-select flag-select">
+                                            <div class="js-flag-close close-mini">
+                                                <img src="ui/close-mini.svg" loading="lazy">
+                                            </div>
+                                            <div class="js-flag-remove remove">
+                                                <img src="ui/remove.svg" loading="lazy">
+                                            </div>
+                                            <input type="text" class="js-flag-search search" placeholder="Search…">
+                                            <div class="js-no-result no-result">
+                                                No result
+                                            </div>
+                                            <div class="choices">
+                                                <div class="js-scroller scroller">
+                                                    
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <input class="js-input js-main-focus input-text" type="text" placeholder="Your message" maxlength="30" name="message"/>
+                                    <button class="submit has-icon">
+                                        <svg width="39" height="38" viewBox="0 0 39 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M10.984 26.0434C11.087 26.0016 11.1916 25.9584 11.2975 25.914C12.9298 25.2289 14.998 24.1857 16.3708 22.8128C16.8477 22.3359 17.1994 21.573 17.4799 20.7863C17.7749 19.9587 18.0444 18.9447 18.2905 17.831C18.7834 15.6008 19.2022 12.8805 19.541 10.26C19.5427 10.2476 19.5443 10.2352 19.5459 10.2228C19.8659 12.7209 20.2775 15.3149 20.7957 17.4944C21.063 18.6186 21.3637 19.6547 21.7037 20.5201C22.0343 21.3616 22.4398 22.1422 22.963 22.6655C24.5715 24.2739 26.4382 25.3527 27.8827 26.0268C27.9024 26.036 27.922 26.0452 27.9416 26.0542C27.8074 26.1139 27.6701 26.1761 27.5304 26.2406C26.0017 26.9468 24.0681 27.9906 22.8116 29.2618C21.4879 30.6008 20.4455 32.6674 19.7513 34.3012C19.698 34.4266 19.6465 34.5502 19.5967 34.6716C19.5466 34.5489 19.4948 34.424 19.4411 34.2972C18.7484 32.6615 17.7049 30.5918 16.3708 29.2577C15.0363 27.9233 12.966 26.8799 11.3298 26.1873C11.2129 26.1378 11.0975 26.0899 10.984 26.0434Z" stroke="#FFCECA" stroke-width="2"/>
+                                            <path d="M30 17L30 9M26 13L34 13" stroke="#FFCECA" stroke-width="2" stroke-linecap="round"/>
+                                        </svg>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Behind the scene -->
+                        <div class="js-content content behindTheScene-content">
+                            <div class="content-inner">
+                                <div class="title">Behind the scene</div>
+                                <p class="text">
+                                    Thank you for visiting my portfolio!
+                                    <br />If you are curious about the stack and how I built this project, here’s everything you need to know.
+                                </p>
+                                
+                                <h2 class="title">Three.js</h2>
+                                <p class="text">
+                                    <a href="https://threejs.org" target="_blank" rel="noreferrer">Three.js</a> is the library I’m using to render this 3D world.
+                                    <br />It was created by <strong>mr.doob</strong> (<a href="https://x.com/mrdoob" target="_blank" rel="noreferrer">X</a>, <a href="http://github.com/mrdoob" target="_blank" rel="noreferrer">GitHub</a>), followed by hundreds of awesome developers, one of which being Sunag (<a href="https://x.com/sea3dformat" target="_blank" rel="noreferrer">X</a>, <a href="https://github.com/sunag" target="_blank" rel="noreferrer">GitHub</a>) who added <a href="https://github.com/mrdoob/three.js/wiki/Three.js-Shading-Language" target="_blank" rel="noreferrer">TSL</a>, enabling the use of both WebGL and WebGPU, making this portfolio possible.
+                                </p>
+                                
+                                <h2 class="title">Three.js Journey</h2>
+                                <p class="text">
+                                    If you want to learn Three.js, I got you covered with this <a href="https://threejs-journey.com" target="_blank" rel="noreferrer">huge course</a>.
+                                    <br />It contains everything you need to start building awesome stuff with Three.js (and much more).
+                                </p>
+                                
+                                <h2 class="title">Devlogs</h2>
+                                <p class="text">
+                                    I’ve been making devlogs since the very start of this portfolio and you can find them all on my <a href="https://www.youtube.com/playlist?list=PL5nApUt6Z8sTZxEsEMd8x89OCKCAAfNL0" target="_blank" rel="noreferrer">Youtube channel</a>.
+                                </p>
+                                
+                                <h2 class="title">Source code</h2>
+                                <p class="text">
+                                    The code is available on <a href="https://github.com/ILIAS4441" target="_blank" rel="noreferrer">GitHub</a>.
+                                    <br />For security reasons, I’m not sharing the server code, but the portfolio works without it.
+                                </p>
+                                
+                                <h2 class="title">Musics</h2>
+                                <p class="text">
+                                    The music you hear was made especially for this portfolio by the awesome Kounine (<a href="https://linktr.ee/Kounine" target="_blank" rel="noreferrer">Linktree</a>).
+                                    <br />They are now under <a href="https://choosealicense.com/licenses/cc0-1.0/" target="_blank" rel="noreferrer">CC0 license</a>, meaning you can do whatever you want with them!
+                                    <br />Explore more projects on <a href="https://github.com/ILIAS4441" target="_blank" rel="noreferrer">GitHub</a>.
+                                </p>
+
+                                <h2 class="title">Some more links</h2>
+                                <ul class="text">
+                                    <li>Physics library ⇒ <a href="https://rapier.rs" target="_blank" rel="noreferrer">Rapier</a></li>
+                                    <li>Audio library ⇒ <a href="https://howlerjs.com" target="_blank" rel="noreferrer">Howler.js</a></li>
+                                    <li>Fonts ⇒ <a href="https://fonts.google.com/specimen/Amatic+SC" target="_blank" rel="noreferrer">Amatic SC</a> & <a href="https://fonts.google.com/specimen/Nunito?query=Nunito" target="_blank" rel="noreferrer">Nunito</a></li>
+                                </ul>
+
+                                <p class="text text-faded text-align-right">
+                                    — MD ILIAS HOSSAIN
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Modals -->
+        <div class="js-modals modals">
+
+            <!-- Circuit end -->
+            <div class="js-modal modal circuit-end" data-name="circuit-end">
+                <div class="container">
+                    <div class="content">
+                        <button class="js-close close">
+                            <img class="icon is-default" src="ui/close.svg" loading="lazy">
+                            <span class="icon is-xbox">A</span>
+                        </button>
+
+                        <div class="your-time">
+                            Your time
+                            <br /><span class="js-time value">00:00:000</span>
+                        </div>
+
+                        <p class="offline-element text text-danger">
+                            <img src="ui/warning.svg" loading="lazy" alt="" class="icon"> Server currently offline. Scores can't be saved.
+                        </p>
+
+                        <p class="not-top-10 text">
+                            Sorry, you didn't make it to the top 10.
+                        </p>
+
+                        <div class="horizontal-group">
+                        
+                            <form class="js-input-group input-group is-name-tag online-element" action="#">
+                                <div class="js-input-flag input-flag">
+                                    <div class="js-flag-button flag-button">
+                                        <img class="js-flag flag" src="ui/flags/fr.webp" loading="lazy">
+                                        <svg class="none" width="23" height="20" viewBox="0 0 23 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M0.551758 1.7258C6.55166 -2.27398 11.0001 3.40978 19 1.40953L23 13.4096C15.5952 15.2611 11.6175 10.2589 6.30859 12.6762L8.44824 19.0941L6.55176 19.7269L0.551758 1.7258ZM5.26562 2.00328C4.68209 2.01685 4.07959 2.11674 3.42871 2.37242L6.16309 10.5746C7.17704 10.2014 8.1765 10.0274 9.17188 10.0043C10.8337 9.96566 12.395 10.3531 13.7764 10.7299C15.9783 11.3304 17.9741 11.9562 20.3564 11.806L17.6533 3.69664C13.9491 4.17921 11.0237 3.21654 8.72363 2.58922C7.3553 2.21603 6.29108 1.97952 5.26562 2.00328Z" fill="white"/>
+                                        </svg>
+                                    </div>
+
+                                    <div class="js-flag-select flag-select">
+                                        <div class="js-flag-close close-mini">
+                                            <img src="ui/close-mini.svg" loading="lazy">
+                                        </div>
+                                        <div class="js-flag-remove remove">
+                                            <img src="ui/remove.svg" loading="lazy">
+                                        </div>
+                                        <input type="text" class="js-flag-search search" placeholder="Search…">
+                                        <div class="js-no-result no-result">
+                                            No result
+                                        </div>
+                                        <div class="choices">
+                                            <div class="js-scroller scroller">
+                                                
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <input class="js-input js-main-focus input-text" type="text" placeholder="---" maxlength="3" />
+                                <button class="submit has-text">
+                                    Submit
+                                </button>
+                            </form>
+
+                            <div class="or">
+                                or
+                            </div>
+
+                            <button class="js-button-restart button">
+                                <svg class="icon icon-restart" width="20" height="24" viewBox="0 0 20 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M17 5L10 10V6C5.58172 6 2 9.58172 2 14C2 18.4183 5.58172 22 10 22C14.4183 22 18 18.4183 18 14H20C20 19.5228 15.5228 24 10 24C4.47715 24 0 19.5228 0 14C0 8.47715 4.47715 4 10 4V0L17 5Z" fill="#ffffff"/>
+                                </svg>
+                                Restart
+                            </button>
+
+                        </div>
+                    
+                    </div>
+                </div>
+            </div>
+
+            <!-- Discord -->
+            <div class="js-modal modal discord" data-name="discord">
+                <div class="container">
+                    <div class="content">
+                        <button class="js-close close">
+                            <img class="icon is-default" src="ui/close.svg" loading="lazy">
+                            <span class="icon is-xbox">A</span>
+                        </button>
+
+                        <div class="title"><img src="ui/discord.svg" loading="lazy"> Discord</div>
+
+                        <div class="items">
+                            <div class="item">
+                                <div class="title-container">
+                                    <div class="line left"></div>
+                                    <div class="title">Public server</div>
+                                    <div class="line right"></div>
+                                </div>
+                                <p>Come hang out with the community<span class="optional">, show us your projects and ask us anything</span>.</p>
+                                <div class="button-container">
+                                    <a href="https://discord.com/channels/769928116701233152/1445064878384480288" target="_blank" rel="noreferrer" class="button">
+                                        Join server
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="item">
+                                <div class="title-container">
+                                    <div class="line left"></div>
+                                    <div class="title">Private messages</div>
+                                    <div class="line right"></div>
+                                </div>
+                                <p>Contact me directly.<span class="optional"><br />I have to warn you, I try to answer everyone, but it might take a while.</span></p>
+                                <div class="button-container">
+                                    <a href="https://discord.com/users/202907325722263553" target="_blank" rel="noreferrer" class="button">
+                                        Start chating
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    
+                    </div>
+                </div>
+            </div>
+
+            <!-- Map -->
+            <div class="js-modal modal map" data-name="map">
+
+                <button class="js-close close">
+                    <div class="button-inner">
+                        <div class="icon-container">
+                            <img class="icon is-default" src="ui/close.svg" loading="lazy">
+                            <span class="icon is-xbox">A</span>
+                        </div>
+                    </div>
+                </button>
+
+                <div class="js-map-container map-container">
+                    <img class="js-texture texture" loading="lazy">
+                    <div class="js-player player"></div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Notifications -->
+        <div class="js-notifications notifications">
+            <div class="js-items items"></div>
+        </div>
+
+    </div>
+
+    <script type="module" src="./index.js"></script>
+</body>
+</html>
