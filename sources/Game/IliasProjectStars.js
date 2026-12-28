@@ -17,6 +17,7 @@ export class IliasProjectStars
 
         this.group = new THREE.Group()
         this.group.name = 'ilias-project-pedestals-and-gate'
+        this.group.visible = (this.game.reveal?.step ?? -1) >= 2
 
         // 4 separate native InteractivePoints diamonds arranged in a balanced circle
         const radius = 10

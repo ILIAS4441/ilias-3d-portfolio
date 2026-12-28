@@ -213,6 +213,8 @@ export class Reveal
             this.game.interactivePoints.recover()
             
             this.game.world.step(2)
+            if(this.game.iliasProjectStars?.group)
+                this.game.iliasProjectStars.group.visible = true
             this.game.world.grid.destroy()
             this.game.world.intro.destroy()
             this.game.world.intro = null
