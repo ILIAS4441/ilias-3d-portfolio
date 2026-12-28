@@ -183,14 +183,14 @@ export class IliasVideoProjector
         }
         this.padmaProjector = this.riverProjectors[0]
 
-        // 6 dedicated compact ad projectors placed cleanly in wide-open space (20+ units clear of all nodes, banners, gates, and water)
+        // 6 dedicated compact ad projectors placed right beside each matching area (~8-9 units to a clear side)
         const areaAdConfigs = [
-            { respawn: 'career',         overridePos: [-8, 0, -56],  offset: [0, 0, 0],   name: 'ad-ai-agents',       src: '/videos/01_ai_agents.mp4',       title: '🤖 AI AGENTS & AUTOMATION', subtitle: 'MD ILIAS HOSSAIN • Workflows & Bots', accent: '#818cf8', subColor: '#c7d2fe' },
-            { respawn: 'projects',       overridePos: [-44, 0, -6],  offset: [0, 0, 0],   name: 'ad-fullstack-web',   src: '/videos/02_fullstack_web.mp4',   title: '🌐 FULL-STACK WEB DEV',     subtitle: 'MD ILIAS HOSSAIN • Websites & Apps',  accent: '#38bdf8', subColor: '#bae6fd' },
-            { respawn: 'bowling',        overridePos: [-38, 0, 70],  offset: [0, 0, 0],   name: 'ad-video-editing',   src: '/videos/03_video_editing.mp4',   title: '🎬 VIDEO EDITING',          subtitle: 'MD ILIAS HOSSAIN • Reels & Shorts',   accent: '#f472b6', subColor: '#fbcfe8' },
-            { respawn: 'cookie',         overridePos: null,          offset: [-20, 0, 4], name: 'ad-meta-marketing',  src: '/videos/04_meta_marketing.mp4',  title: '📈 META MARKETING',         subtitle: 'MD ILIAS HOSSAIN • Ads & Growth',     accent: '#fbbf24', subColor: '#fde68a' },
-            { respawn: 'behindTheScene', overridePos: [68, 0, -48],  offset: [0, 0, 0],   name: 'ad-graphic-design',  src: '/videos/05_graphic_design.mp4',  title: '🎨 GRAPHIC DESIGN',         subtitle: 'MD ILIAS HOSSAIN • Branding & UI',    accent: '#e879f9', subColor: '#f5d0fe' },
-            { respawn: 'landing',        overridePos: [58, 0, 88],   offset: [0, 0, 0],   name: 'ad-all-in-one',      src: '/videos/06_all_in_one.mp4',      title: '⭐ ALL-IN-ONE PORTFOLIO',   subtitle: 'MD ILIAS HOSSAIN • Complete Suite',   accent: '#34d399', subColor: '#a7f3d0' },
+            { respawn: 'career',         overridePos: [15, 0, -59.5], offset: [8.5, 0, 0],  name: 'ad-ai-agents',       src: '/videos/01_ai_agents.mp4',       title: '🤖 AI AGENTS & AUTOMATION', subtitle: 'MD ILIAS HOSSAIN • Workflows & Bots', accent: '#818cf8', subColor: '#c7d2fe' },
+            { respawn: 'projects',       overridePos: null,           offset: [9, 0, 0],    name: 'ad-fullstack-web',   src: '/videos/02_fullstack_web.mp4',   title: '🌐 FULL-STACK WEB DEV',     subtitle: 'MD ILIAS HOSSAIN • Websites & Apps',  accent: '#38bdf8', subColor: '#bae6fd' },
+            { respawn: 'bowling',        overridePos: null,           offset: [-8.5, 0, 0], name: 'ad-video-editing',   src: '/videos/03_video_editing.mp4',   title: '🎬 VIDEO EDITING',          subtitle: 'MD ILIAS HOSSAIN • Reels & Shorts',   accent: '#f472b6', subColor: '#fbcfe8' },
+            { respawn: 'cookie',         overridePos: null,           offset: [-8, 0, 0],   name: 'ad-meta-marketing',  src: '/videos/04_meta_marketing.mp4',  title: '📈 META MARKETING',         subtitle: 'MD ILIAS HOSSAIN • Ads & Growth',     accent: '#fbbf24', subColor: '#fde68a' },
+            { respawn: 'behindTheScene', overridePos: null,           offset: [8.5, 0, 0],  name: 'ad-graphic-design',  src: '/videos/05_graphic_design.mp4',  title: '🎨 GRAPHIC DESIGN',         subtitle: 'MD ILIAS HOSSAIN • Branding & UI',    accent: '#e879f9', subColor: '#f5d0fe' },
+            { respawn: 'landing',        overridePos: null,           offset: [9, 0, 0],    name: 'ad-all-in-one',      src: '/videos/06_all_in_one.mp4',      title: '⭐ ALL-IN-ONE PORTFOLIO',   subtitle: 'MD ILIAS HOSSAIN • Complete Suite',   accent: '#34d399', subColor: '#a7f3d0' },
         ]
         for(const ad of areaAdConfigs)
         {
