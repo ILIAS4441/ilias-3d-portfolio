@@ -29,7 +29,7 @@ export class LandingArea extends Area
 
         for(const reference of references)
         {
-            // Hide the original "BRUNO SIMON" 3D letters from the GLB
+            // Hide the original 3D name letters from the GLB
             reference.visible = false
             const physical = reference.userData?.object?.physical
             if(physical?.body)
