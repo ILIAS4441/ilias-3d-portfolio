@@ -144,6 +144,31 @@ export class Map
                 <div class="water-label">${name}</div>
             `
 
+            element.setAttribute('role', 'button')
+            element.setAttribute('tabindex', '0')
+            element.setAttribute('aria-label', `Go to ${body.label}`)
+            const goToWater = () =>
+            {
+                const pos = { x: body.x, y: 2, z: body.z }
+                if(this.game.physicalVehicle?.moveTo)
+                {
+                    this.game.view.focusPoint.isTracking = false
+                    this.game.physicalVehicle.moveTo(pos, 0)
+                    this.game.view.focusPoint.position.set(pos.x, pos.y, pos.z)
+                    this.game.view.focusPoint.isTracking = true
+                }
+                this.game.modals.close()
+            }
+            element.addEventListener('click', goToWater)
+            element.addEventListener('keydown', (event) =>
+            {
+                if(event.key === 'Enter' || event.key === ' ')
+                {
+                    event.preventDefault()
+                    goToWater()
+                }
+            })
+
             const container = this.element.querySelector('.map-container') ?? this.element
             container.append(element)
             this.waterMarkers.items.push(element)
