@@ -149,11 +149,13 @@ export class Map
             element.setAttribute('aria-label', `Go to ${body.label}`)
             const goToWater = () =>
             {
-                const pos = { x: body.x, y: 2, z: body.z }
+                const spawn = body.spawn ?? { x: body.x, z: body.z, rotation: 0 }
+                const pos = { x: spawn.x, y: 2, z: spawn.z }
+                const rotation = spawn.rotation ?? 0
                 if(this.game.physicalVehicle?.moveTo)
                 {
                     this.game.view.focusPoint.isTracking = false
-                    this.game.physicalVehicle.moveTo(pos, 0)
+                    this.game.physicalVehicle.moveTo(pos, rotation)
                     this.game.view.focusPoint.position.set(pos.x, pos.y, pos.z)
                     this.game.view.focusPoint.isTracking = true
                 }
