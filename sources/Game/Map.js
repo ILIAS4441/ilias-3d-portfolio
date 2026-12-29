@@ -144,7 +144,8 @@ export class Map
                 <div class="water-label">${name}</div>
             `
 
-            this.element.append(element)
+            const container = this.element.querySelector('.map-container') ?? this.element
+            container.append(element)
             this.waterMarkers.items.push(element)
         }
     }
