@@ -87,8 +87,8 @@ export class IliasWaterNames
     buildSigns()
     {
         const waterY = this.game.water?.surfaceElevation ?? -0.3
-        const signY = waterY + 2.0
-        const spriteHeight = 2.0
+        const signY = waterY + 1.2
+        const spriteHeight = 1.6
 
         for(const body of WATER_BODIES)
         {

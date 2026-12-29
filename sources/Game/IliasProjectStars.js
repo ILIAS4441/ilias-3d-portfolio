@@ -234,19 +234,19 @@ export class IliasProjectStars
         const gate = new THREE.Group()
         gate.position.set(pos.x, pos.y || 0, pos.z + offsetZ)
 
-        const gatePillarL = new THREE.Mesh(new THREE.BoxGeometry(0.55, 3.6, 0.55), pillarMat)
-        gatePillarL.position.set(-5.0, 1.8, 0)
+        const gatePillarL = new THREE.Mesh(new THREE.BoxGeometry(0.55, 2.8, 0.55), pillarMat)
+        gatePillarL.position.set(-5.0, 1.4, 0)
         gate.add(gatePillarL)
 
-        const gatePillarR = new THREE.Mesh(new THREE.BoxGeometry(0.55, 3.6, 0.55), pillarMat)
-        gatePillarR.position.set(5.0, 1.8, 0)
+        const gatePillarR = new THREE.Mesh(new THREE.BoxGeometry(0.55, 2.8, 0.55), pillarMat)
+        gatePillarR.position.set(5.0, 1.4, 0)
         gate.add(gatePillarR)
 
         const gateBeam = new THREE.Mesh(
             new THREE.BoxGeometry(10.8, 0.35, 0.65),
             new THREE.MeshBasicMaterial({ color: accentHex })
         )
-        gateBeam.position.set(0, 3.65, 0)
+        gateBeam.position.set(0, 2.85, 0)
         gate.add(gateBeam)
 
         const signCanvas = document.createElement('canvas')
@@ -273,7 +273,7 @@ export class IliasProjectStars
             new THREE.PlaneGeometry(5.6, 1.25),
             new THREE.MeshBasicMaterial({ map: signTex, side: THREE.DoubleSide })
         )
-        signBoard.position.set(0, 4.45, 0)
+        signBoard.position.set(0, 3.55, 0)
         gate.add(signBoard)
 
         return gate

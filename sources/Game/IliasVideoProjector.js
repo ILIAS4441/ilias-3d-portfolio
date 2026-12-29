@@ -20,7 +20,7 @@ export class IliasVideoProjector
 
         const projector = new THREE.Group()
         projector.position.set(px, py, pz)
-        projector.scale.setScalar(0.76)
+        projector.scale.setScalar(0.62)
 
         const frameMat = new THREE.MeshBasicMaterial({ color: 0x161422 })
         const neonMat = new THREE.MeshBasicMaterial({ color: 0xf472b6 })
@@ -28,22 +28,22 @@ export class IliasVideoProjector
         // Two sturdy dark projector pillars
         for(const sx of [-5.8, 5.8])
         {
-            const pillar = new THREE.Mesh(new THREE.BoxGeometry(0.55, 4.4, 0.55), frameMat)
-            pillar.position.set(sx, 2.2, 0)
+            const pillar = new THREE.Mesh(new THREE.BoxGeometry(0.55, 3.8, 0.55), frameMat)
+            pillar.position.set(sx, 1.9, 0)
             projector.add(pillar)
         }
 
         // Backing frame & glowing pink/purple border (16:9 screen: 11.2 x 6.3)
         const back = new THREE.Mesh(new THREE.BoxGeometry(12.1, 7.1, 0.35), frameMat)
-        back.position.set(0, 5.4, -0.22)
+        back.position.set(0, 3.9, -0.22)
         projector.add(back)
 
         const borderTop = new THREE.Mesh(new THREE.BoxGeometry(12.3, 0.22, 0.42), neonMat)
-        borderTop.position.set(0, 8.98, -0.22)
+        borderTop.position.set(0, 7.48, -0.22)
         projector.add(borderTop)
 
         const borderBot = new THREE.Mesh(new THREE.BoxGeometry(12.3, 0.22, 0.42), neonMat)
-        borderBot.position.set(0, 1.82, -0.22)
+        borderBot.position.set(0, 0.32, -0.22)
         projector.add(borderBot)
 
         // Header banner
@@ -52,7 +52,7 @@ export class IliasVideoProjector
             new THREE.PlaneGeometry(7.0, 1.15),
             new THREE.MeshBasicMaterial({ map: headerTex, side: THREE.DoubleSide })
         )
-        header.position.set(0, 9.75, 0)
+        header.position.set(0, 8.25, 0)
         projector.add(header)
 
         // Make header and screen easy to see directly from the driving camera
@@ -101,14 +101,14 @@ export class IliasVideoProjector
             new THREE.PlaneGeometry(11.2, 6.3),
             new THREE.MeshBasicMaterial({ map: videoTex, side: THREE.DoubleSide })
         )
-        screen.position.set(0, 5.4, 0)
+        screen.position.set(0, 3.9, 0)
         projector.add(screen)
 
         // Bottom-right Sound & Fullscreen 3D controls for the main projector
         this.addScreenControls(projector, {
             width: 11.2,
             height: 6.3,
-            centerY: 5.4,
+            centerY: 3.9,
             video,
             title: '🎬 VIDEO EDITING — MD ILIAS HOSSAIN'
         })
@@ -269,7 +269,7 @@ export class IliasVideoProjector
     {
         const group = new THREE.Group()
         group.name = name
-        group.position.set(position[0], position[1] + 2.2, position[2])
+        group.position.set(position[0], position[1] + 0.15, position[2])
         group.scale.setScalar(0.22)
 
         const frameMat = new THREE.MeshBasicMaterial({ color: 0x0f172a })
@@ -278,7 +278,7 @@ export class IliasVideoProjector
         // Two sturdy dark projector pillars anchored down past the shoreline
         for(const sx of [-8.35, 8.35])
         {
-            const pillar = new THREE.Mesh(new THREE.BoxGeometry(0.75, 16.0, 0.75), frameMat)
+            const pillar = new THREE.Mesh(new THREE.BoxGeometry(0.75, 11.0, 0.75), frameMat)
             pillar.position.set(sx, 2.0, 0)
             group.add(pillar)
         }
