@@ -18,7 +18,7 @@
 
     <meta property="og:site_name" content="MD ILIAS HOSSAIN">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://github.com/ILIAS4441">
+    <meta property="og:url" content="https://ilias-3d-portfolio.pages.dev/">
     <meta property="og:title" content="MD ILIAS HOSSAIN">
     <meta property="og:description" content="MD ILIAS HOSSAIN's portfolio — AI Automation & Full-Stack Developer">
     <meta property="og:image" content="/social/share-image.png">
@@ -54,8 +54,9 @@
 <body>
 
     <!-- Welcome Popup -->
-    <div id="ilias-welcome-popup" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(15,15,20,0.72);backdrop-filter:blur(6px);font-family:'Nunito',sans-serif;">
-        <div style="background:#1c1b22;color:#ffffff;border:2px solid rgba(255,255,255,0.18);border-radius:18px;padding:32px 36px;max-width:460px;width:90%;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,0.55);">
+    <div id="ilias-welcome-popup" onclick="if(event.target===this)this.style.display='none'" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(15,15,20,0.72);backdrop-filter:blur(6px);font-family:'Nunito',sans-serif;">
+        <div style="position:relative;background:#1c1b22;color:#ffffff;border:2px solid rgba(255,255,255,0.18);border-radius:18px;padding:32px 36px;max-width:460px;width:90%;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,0.55);">
+            <button aria-label="Close welcome popup" onclick="document.getElementById('ilias-welcome-popup').style.display='none'" style="position:absolute;top:12px;right:14px;background:rgba(255,255,255,0.1);color:#ffffff;border:none;border-radius:8px;width:32px;height:32px;font-size:18px;line-height:1;cursor:pointer;">×</button>
             <div style="font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#38bdf8;margin-bottom:8px;font-weight:700;">স্বাগতম • Welcome</div>
             <h1 style="margin:0 0 10px;font-size:32px;font-weight:900;line-height:1.15;color:#ffffff;">MD ILIAS HOSSAIN</h1>
             <p style="margin:0 0 14px;font-size:15px;color:#e2e8f0;font-weight:700;">AI Automation &amp; Full-Stack Developer</p>
@@ -65,7 +66,7 @@
     </div>
 
     <!-- Minimal Name Badge -->
-    <div id="ilias-quick-nav" style="position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:9990;background:rgba(18,18,26,0.82);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.16);border-radius:999px;padding:6px 16px;font-family:'Nunito',sans-serif;box-shadow:0 8px 28px rgba(0,0,0,0.4);">
+    <div id="ilias-quick-nav" style="position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:8;background:rgba(18,18,26,0.82);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.16);border-radius:999px;padding:6px 16px;font-family:'Nunito',sans-serif;box-shadow:0 8px 28px rgba(0,0,0,0.4);">
         <span style="color:#ffffff;font-weight:900;font-size:13px;letter-spacing:0.8px;">MD ILIAS HOSSAIN</span>
     </div>
     <div id="ilias-dots-menu" style="position:absolute;inset:0;z-index:50;display:none;flex-direction:column;background:#1e1c24;padding:16px 20px;overflow-y:auto;font-family:'Nunito',sans-serif;box-sizing:border-box;">

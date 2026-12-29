@@ -12,7 +12,7 @@ export default
     [
         'areas',
         'Traveler',
-        'Vist every area.',
+        'Visit every area.',
         13,
         true // Unique
     ],
