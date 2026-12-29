@@ -269,8 +269,8 @@ export class IliasVideoProjector
     {
         const group = new THREE.Group()
         group.name = name
-        group.position.set(position[0], position[1] + 0.15, position[2])
-        group.scale.setScalar(0.22)
+        group.position.set(position[0], position[1], position[2])
+        group.scale.setScalar(0.29)
 
         const frameMat = new THREE.MeshBasicMaterial({ color: 0x0f172a })
         const neonMat = new THREE.MeshBasicMaterial({ color: accent })
