@@ -73,8 +73,8 @@
         <!-- Mind Map View -->
         <div id="ilias-panel-list" style="display:flex;flex-direction:column;gap:8px;min-height:100%;">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-                <div class="title" style="margin:0;font-size:24px;">Project Mind Map</div>
-                <button id="ilias-lang-btn" class="ilias-nav-btn" style="background:rgba(56,189,248,0.18);color:#7dd3fc;padding:4px 10px;font-size:11px;">বাংলা / EN</button>
+                <div id="ilias-map-title" class="title" style="margin:0;font-size:24px;">Project Mind Map</div>
+                <button id="ilias-lang-btn" class="ilias-nav-btn" style="background:rgba(56,189,248,0.18);color:#7dd3fc;padding:4px 10px;font-size:11px;">EN / বাংলা</button>
             </div>
             <!-- Root Node -->
             <div style="text-align:center;background:rgba(56,189,248,0.16);border:1.5px solid #38bdf8;color:#e0f2fe;border-radius:10px;padding:6px 10px;font-size:12px;font-weight:900;letter-spacing:0.4px;">
@@ -83,7 +83,7 @@
             <!-- Branches -->
             <div style="border-left:2px solid rgba(56,189,248,0.45);margin-left:14px;padding-left:12px;display:flex;flex-direction:column;gap:7px;">
                 <div>
-                    <div style="font-size:11px;font-weight:800;color:#60a5fa;margin-bottom:4px;">├─ 🛍️ E-Commerce &amp; Business</div>
+                    <div id="ilias-cat-ecom" style="font-size:11px;font-weight:800;color:#60a5fa;margin-bottom:4px;">├─ 🛍️ ই-কমার্স ও বিজনেস</div>
                     <div style="display:flex;flex-wrap:wrap;gap:5px;padding-left:12px;">
                         <button data-inproj="0" class="ilias-nav-btn" style="font-size:11.5px;padding:4px 9px;">Shoili Fashion</button>
                         <button data-inproj="1" class="ilias-nav-btn" style="font-size:11.5px;padding:4px 9px;">Coffee Shop</button>
@@ -91,26 +91,26 @@
                     </div>
                 </div>
                 <div>
-                    <div style="font-size:11px;font-weight:800;color:#a78bfa;margin-bottom:4px;">├─ 🤖 Automation &amp; AI</div>
+                    <div id="ilias-cat-ai" style="font-size:11px;font-weight:800;color:#a78bfa;margin-bottom:4px;">├─ 🤖 অটোমেশন ও এআই</div>
                     <div style="display:flex;flex-wrap:wrap;gap:5px;padding-left:12px;">
                         <button data-inproj="2" class="ilias-nav-btn" style="font-size:11.5px;padding:4px 9px;">Facebook Automation</button>
                     </div>
                 </div>
                 <div>
-                    <div style="font-size:11px;font-weight:800;color:#34d399;margin-bottom:4px;">├─ 🏥 Healthcare</div>
+                    <div id="ilias-cat-health" style="font-size:11px;font-weight:800;color:#34d399;margin-bottom:4px;">├─ 🏥 স্বাস্থ্যসেবা</div>
                     <div style="display:flex;flex-wrap:wrap;gap:5px;padding-left:12px;">
                         <button data-inproj="3" class="ilias-nav-btn" style="font-size:11.5px;padding:4px 9px;">Shasthosathi</button>
                     </div>
                 </div>
                 <div>
-                    <div style="font-size:11px;font-weight:800;color:#fbbf24;margin-bottom:4px;">└─ 🌐 Web &amp; Education</div>
+                    <div id="ilias-cat-edu" style="font-size:11px;font-weight:800;color:#fbbf24;margin-bottom:4px;">└─ 🌐 ওয়েব ও শিক্ষা</div>
                     <div style="display:flex;flex-wrap:wrap;gap:5px;padding-left:12px;">
                         <button data-inproj="4" class="ilias-nav-btn" style="font-size:11.5px;padding:4px 9px;">School</button>
                     </div>
                 </div>
             </div>
             <div style="display:flex;gap:8px;margin-top:auto;padding-top:6px;">
-                <a id="ilias-detail-live" href="https://github.com/ILIAS4441" target="_blank" rel="noreferrer" class="ilias-nav-btn" style="flex:1;text-align:center;text-decoration:none;padding:8px 10px;border-radius:10px;background:rgba(56,189,248,0.22);color:#7dd3fc;font-weight:800;">🐙 GitHub Profile</a>
+                <a id="ilias-list-github" href="https://github.com/ILIAS4441" target="_blank" rel="noreferrer" class="ilias-nav-btn" style="flex:1;text-align:center;text-decoration:none;padding:8px 10px;border-radius:10px;background:rgba(56,189,248,0.22);color:#7dd3fc;font-weight:800;">🐙 GitHub Profile</a>
                 <button id="ilias-hire-btn" class="ilias-nav-btn" style="flex:1;padding:8px 10px;border-radius:10px;background:#ff6b35;color:#fff;font-weight:800;">Hire Me • যোগাযোগ</button>
             </div>
         </div>
@@ -127,7 +127,7 @@
                 <pre id="ilias-detail-readme" style="margin:0;background:rgba(15,15,22,0.75);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:8px 10px;font-size:11px;color:#7dd3fc;line-height:1.45;white-space:pre-wrap;font-family:monospace;"></pre>
             </div>
             <div style="display:flex;gap:8px;margin-top:auto;">
-                <a id="ilias-detail-live" href="https://github.com/ILIAS4441" target="_blank" rel="noreferrer" class="ilias-nav-btn" style="flex:1;text-align:center;text-decoration:none;padding:8px 10px;border-radius:10px;background:rgba(56,189,248,0.22);color:#7dd3fc;font-weight:800;">🐙 GitHub Profile</a>
+                <a id="ilias-list-github" href="https://github.com/ILIAS4441" target="_blank" rel="noreferrer" class="ilias-nav-btn" style="flex:1;text-align:center;text-decoration:none;padding:8px 10px;border-radius:10px;background:rgba(56,189,248,0.22);color:#7dd3fc;font-weight:800;">🐙 GitHub Profile</a>
                 <button onclick="document.getElementById('ilias-hire-modal').style.display='flex';" class="ilias-nav-btn" style="flex:1;padding:8px 10px;border-radius:10px;background:#ff6b35;color:#fff;font-weight:800;">Request Demo</button>
             </div>
         </div>
@@ -236,10 +236,33 @@
                 detailView.style.display = 'none';
                 listView.style.display = 'flex';
             });
-            document.getElementById('ilias-lang-btn').addEventListener('click', () => {
-                panelLang = panelLang === 'bn' ? 'en' : 'bn';
+            const langBtn = document.getElementById('ilias-lang-btn');
+            function applyPanelLang() {
+                const isBn = panelLang === 'bn';
+                const mapTitle = document.getElementById('ilias-map-title');
+                const catEcom = document.getElementById('ilias-cat-ecom');
+                const catAi = document.getElementById('ilias-cat-ai');
+                const catHealth = document.getElementById('ilias-cat-health');
+                const catEdu = document.getElementById('ilias-cat-edu');
+                const backBtn = document.getElementById('ilias-panel-back');
+                const hireBtn = document.getElementById('ilias-hire-btn');
+                if (mapTitle) mapTitle.textContent = isBn ? 'প্রজেক্ট মাইন্ড ম্যাপ' : 'Project Mind Map';
+                if (catEcom) catEcom.textContent = isBn ? '├─ 🛍️ ই-কমার্স ও বিজনেস' : '├─ 🛍️ E-Commerce & Business';
+                if (catAi) catAi.textContent = isBn ? '├─ 🤖 অটোমেশন ও এআই' : '├─ 🤖 Automation & AI';
+                if (catHealth) catHealth.textContent = isBn ? '├─ 🏥 স্বাস্থ্যসেবা' : '├─ 🏥 Healthcare';
+                if (catEdu) catEdu.textContent = isBn ? '└─ 🌐 ওয়েব ও শিক্ষা' : '└─ 🌐 Web & Education';
+                if (backBtn) backBtn.textContent = isBn ? '← মাইন্ড ম্যাপে ফিরুন' : '← Back to Mind Map';
+                if (hireBtn) hireBtn.textContent = isBn ? 'যোগাযোগ • Hire Me' : 'Hire Me • Contact';
+                if (langBtn) langBtn.textContent = isBn ? 'EN / বাংলা' : 'বাংলা / EN';
                 if (activeIdx !== null) showDetail(activeIdx);
-            });
+            }
+            if (langBtn) {
+                langBtn.addEventListener('click', () => {
+                    panelLang = panelLang === 'bn' ? 'en' : 'bn';
+                    applyPanelLang();
+                });
+            }
+            applyPanelLang();
             function mountInsideMenu() {
                 const contents = document.querySelector('.js-contents');
                 if (contents && menu.parentElement !== contents) {
@@ -253,7 +276,7 @@
                 mountInsideMenu();
             }
             document.addEventListener('click', (e) => {
-                if (e.target.closest('.js-navigation-item')) {
+                if (e.target.closest('.js-navigation-item') || e.target.closest('.js-menu-trigger') || e.target.closest('.js-menu .js-close')) {
                     menu.style.display = 'none';
                 }
             });
@@ -474,7 +497,7 @@
         </div>
 
         <!-- Menu trigger -->
-        <button class="js-menu-trigger menu-trigger">
+        <button class="js-menu-trigger menu-trigger" aria-label="Open menu">
             <div class="button-inner">
                 <div class="icon-container">
                     <div class="icon">
@@ -487,7 +510,7 @@
         </button>
 
         <!-- Map trigger -->
-        <button class="js-map-trigger map-trigger">
+        <button class="js-map-trigger map-trigger" aria-label="Open map">
             <div class="button-inner">
                 <div class="icon-container">
                     <img class="map-icon" src="ui/map.svg" loading="lazy">
@@ -575,7 +598,7 @@
                     </button>
 
                     <!-- Ilias Quick Projects (Three-Dot) -->
-                    <button class="item" type="button" title="Projects & Hire Me" onclick="const m=document.getElementById('ilias-dots-menu');m.style.display=m.style.display==='flex'?'none':'flex';">
+                    <button class="item" type="button" title="Projects & Hire Me" aria-label="Projects and Hire Me" onclick="const m=document.getElementById('ilias-dots-menu');m.style.display=m.style.display==='flex'?'none':'flex';">
                         <div class="button-inner">
                             <div class="icon-container" style="color:#ffffff;font-size:24px;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;">
                                 ⋮
@@ -1096,18 +1119,17 @@
                                 <h2 class="title">Three.js</h2>
                                 <p class="text">
                                     <a href="https://threejs.org" target="_blank" rel="noreferrer">Three.js</a> is the library I’m using to render this 3D world.
-                                    <br />It was created by <strong>mr.doob</strong> (<a href="https://x.com/mrdoob" target="_blank" rel="noreferrer">X</a>, <a href="http://github.com/mrdoob" target="_blank" rel="noreferrer">GitHub</a>), followed by hundreds of awesome developers, one of which being Sunag (<a href="https://x.com/sea3dformat" target="_blank" rel="noreferrer">X</a>, <a href="https://github.com/sunag" target="_blank" rel="noreferrer">GitHub</a>) who added <a href="https://github.com/mrdoob/three.js/wiki/Three.js-Shading-Language" target="_blank" rel="noreferrer">TSL</a>, enabling the use of both WebGL and WebGPU, making this portfolio possible.
+                                    <br />It was created by <strong>mr.doob</strong> (<a href="https://x.com/mrdoob" target="_blank" rel="noreferrer">X</a>, <a href="https://github.com/mrdoob" target="_blank" rel="noreferrer">GitHub</a>), followed by hundreds of awesome developers, one of which being Sunag (<a href="https://x.com/sea3dformat" target="_blank" rel="noreferrer">X</a>, <a href="https://github.com/sunag" target="_blank" rel="noreferrer">GitHub</a>) who added <a href="https://github.com/mrdoob/three.js/wiki/Three.js-Shading-Language" target="_blank" rel="noreferrer">TSL</a>, enabling the use of both WebGL and WebGPU, making this portfolio possible.
                                 </p>
                                 
-                                <h2 class="title">Three.js Journey</h2>
+                                <h2 class="title">Portfolio Tech Stack</h2>
                                 <p class="text">
-                                    If you want to learn Three.js, I got you covered with this <a href="https://threejs-journey.com" target="_blank" rel="noreferrer">huge course</a>.
-                                    <br />It contains everything you need to start building awesome stuff with Three.js (and much more).
+                                    Customized and built by <strong>MD ILIAS HOSSAIN</strong> using Three.js, Vite, WebGPU/TSL, Rapier Physics, Flutter &amp; Dart (for Shasthosathi), TypeScript, and Python AI Automation workflows.
                                 </p>
                                 
-                                <h2 class="title">Devlogs</h2>
+                                <h2 class="title">Projects &amp; Demos</h2>
                                 <p class="text">
-                                    I’ve been making devlogs since the very start of this portfolio and you can find them all on my <a href="https://www.youtube.com/playlist?list=PL5nApUt6Z8sTZxEsEMd8x89OCKCAAfNL0" target="_blank" rel="noreferrer">Youtube channel</a>.
+                                    Explore live projects, video reels, and automation workflows directly inside this 3D world or visit my <a href="https://github.com/ILIAS4441" target="_blank" rel="noreferrer">GitHub profile</a>.
                                 </p>
                                 
                                 <h2 class="title">Source code</h2>
@@ -1268,7 +1290,7 @@
             <!-- Map -->
             <div class="js-modal modal map" data-name="map">
 
-                <button class="js-close close">
+                <button class="js-close close" aria-label="Close map">
                     <div class="button-inner">
                         <div class="icon-container">
                             <img class="icon is-default" src="ui/close.svg" loading="lazy">

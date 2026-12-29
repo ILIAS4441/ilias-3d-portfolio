@@ -132,16 +132,16 @@ export class IliasProjectStars
         const areaGates = [
             { name: 'landing',        title: 'HOME AREA',       subtitle: 'Start • MD ILIAS HOSSAIN',            accent: 0x38bdf8, accentCss: '#38bdf8', subColor: '#7dd3fc', offsetZ: 12.5 },
             { name: 'projects',       title: 'PROJECTS AREA',   subtitle: 'Websites • MD ILIAS HOSSAIN',         accent: 0x38bdf8, accentCss: '#38bdf8', subColor: '#7dd3fc', offsetZ: 10.8 },
-            { name: 'lab',            title: 'APPS AREA',       subtitle: 'Mobile & Flutter • MD ILIAS HOSSAIN', accent: 0x34d399, accentCss: '#34d399', subColor: '#6ee7b7', offsetZ: 8.5 },
+            { name: 'lab',            title: 'APPS AREA',       subtitle: 'Mobile & Flutter • MD ILIAS HOSSAIN', accent: 0x34d399, accentCss: '#34d399', subColor: '#6ee7b7', offsetZ: 5.5 },
             { name: 'bowling',        title: 'VIDEO EDITING',   subtitle: 'Reels & Shorts • MD ILIAS HOSSAIN',   accent: 0xfb923c, accentCss: '#fb923c', subColor: '#fdba74', offsetZ: 8.5 },
-            { name: 'behindTheScene', title: 'GRAPHIC DESIGN',  subtitle: 'Branding & UI • MD ILIAS HOSSAIN',    accent: 0xe879f9, accentCss: '#e879f9', subColor: '#f0abfc', offsetZ: 8.5 },
+            { name: 'behindTheScene', title: 'GRAPHIC DESIGN',  subtitle: 'Branding & UI • MD ILIAS HOSSAIN',    accent: 0xe879f9, accentCss: '#e879f9', subColor: '#f0abfc', offsetZ: 5.5 },
             { name: 'cookie',         title: 'META MARKETING',  subtitle: 'Ads & Growth • MD ILIAS HOSSAIN',     accent: 0xfbbf24, accentCss: '#fbbf24', subColor: '#fde68a', offsetZ: 8.5 },
             { name: 'career',         title: 'AUTOMATION / AI', subtitle: 'Workflows & Bots • MD ILIAS HOSSAIN', accent: 0x818cf8, accentCss: '#818cf8', subColor: '#a5b4fc', offsetZ: 0, position: new THREE.Vector3(10, 0, -50.5) },
-            { name: 'social',         title: 'SOCIAL AREA',     subtitle: 'GitHub • FB • LinkedIn',              accent: 0x2dd4bf, accentCss: '#2dd4bf', subColor: '#5eead4', offsetZ: 8.5 },
-            { name: 'circuit',        title: 'CIRCUIT AREA',    subtitle: 'Racing Track • MD ILIAS HOSSAIN',     accent: 0xf87171, accentCss: '#f87171', subColor: '#fca5a5', offsetZ: 8.5 },
+            { name: 'social',         title: 'SOCIAL AREA',     subtitle: 'GitHub • FB • LinkedIn',              accent: 0x2dd4bf, accentCss: '#2dd4bf', subColor: '#5eead4', offsetZ: 12.0 },
+            { name: 'circuit',        title: 'CIRCUIT AREA',    subtitle: 'Racing Track • MD ILIAS HOSSAIN',     accent: 0xf87171, accentCss: '#f87171', subColor: '#fca5a5', offsetZ: 12.5 },
             { name: 'achievements',   title: 'ACHIEVEMENTS',    subtitle: 'Milestones • MD ILIAS HOSSAIN',       accent: 0xfacc15, accentCss: '#facc15', subColor: '#fef08a', offsetZ: 8.5 },
-            { name: 'altar',          title: 'ALTAR AREA',      subtitle: 'Secret Zone • MD ILIAS HOSSAIN',      accent: 0xc084fc, accentCss: '#c084fc', subColor: '#d8b4fe', offsetZ: 8.5 },
-            { name: 'timeMachine',    title: 'TIME MACHINE',    subtitle: 'Retro Secret • MD ILIAS HOSSAIN',     accent: 0x60a5fa, accentCss: '#60a5fa', subColor: '#93c5fd', offsetZ: 8.5 },
+            { name: 'altar',          title: 'ALTAR AREA',      subtitle: 'Secret Zone • MD ILIAS HOSSAIN',      accent: 0xc084fc, accentCss: '#c084fc', subColor: '#d8b4fe', offsetZ: 5.5 },
+            { name: 'timeMachine',    title: 'TIME MACHINE',    subtitle: 'Retro Secret • MD ILIAS HOSSAIN',     accent: 0x60a5fa, accentCss: '#60a5fa', subColor: '#93c5fd', offsetZ: 5.5 },
         ]
 
         for(const area of areaGates)

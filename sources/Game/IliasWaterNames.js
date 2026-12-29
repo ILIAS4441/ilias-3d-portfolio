@@ -4,10 +4,10 @@ import { Game } from './Game.js'
 export const WATER_BODIES = [
     { x: 2, z: -96, label: 'পদ্মা নদী • Padma River', accent: '#38bdf8', mapOffset: { x: 0.22, y: 0.04 } },
     { x: 28, z: -66, label: 'নীল পুকুর • Blue Pond', accent: '#60a5fa', mapOffset: { x: 0.08, y: 0.01 } },
-    { x: 92, z: 0, label: 'মেঘনা নদী • Meghna River', accent: '#22d3ee' },
+    { x: 92, z: 0, label: 'মেঘনা নদী • Meghna River', accent: '#22d3ee', mapOffset: { x: -0.07, y: 0 } },
     { x: -74, z: 25, label: 'যমুনা নদী • Jamuna River', accent: '#38bdf8' },
-    { x: 82, z: 42, label: 'কর্ণফুলী নদী • Karnaphuli River', accent: '#2dd4bf' },
-    { x: 0, z: 72, label: 'সুরমা লেক • Surma Lake', accent: '#60a5fa' },
+    { x: 82, z: 42, label: 'কর্ণফুলী নদী • Karnaphuli River', accent: '#2dd4bf', mapOffset: { x: -0.04, y: 0 } },
+    { x: 0, z: 72, label: 'সুরমা লেক • Surma Lake', accent: '#60a5fa', mapOffset: { x: 0.04, y: 0.03 } },
     { x: -72, z: -76, label: 'শান্ত পুকুর • Calm Pool', accent: '#7dd3fc', mapOffset: { x: -0.05, y: 0.06 } }
 ]
 

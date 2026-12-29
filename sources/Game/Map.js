@@ -46,7 +46,7 @@ export class Map
             { name: 'Achievements', respawnName: 'achievements', offset: { x: 0, y: -0.01 } },
             { name: 'Altar', respawnName: 'altar', offset: { x: 0, y: -0.05 } },
             { name: 'Graphic<br />Design', respawnName: 'behindTheScene', offset: { x: 0.01, y: 0 } },
-            { name: 'Video<br />Editing', respawnName: 'bowling', offset: { x: -0.08, y: 0.03 } },
+            { name: 'Video<br />Editing', respawnName: 'bowling', offset: { x: -0.11, y: 0.01 } },
             { name: 'Automation<br />/ AI', respawnName: 'career', offset: { x: 0, y: 0 }, worldPosition: { x: 15, y: 1.5, z: -59.5 } },
             { name: 'Circuit', respawnName: 'circuit', offset: { x: -0.08, y: -0.05 } },
             { name: 'Meta<br />Marketing', respawnName: 'cookie', offset: { x: -0.02, y: -0.01 } },
@@ -72,6 +72,9 @@ export class Map
 
             const element = document.createElement('div')
             element.classList.add('location')
+            element.setAttribute('role', 'button')
+            element.setAttribute('tabindex', '0')
+            element.setAttribute('aria-label', `Go to ${item.name.replace(/<br\s*\/?>/gi, ' ')}`)
             element.innerHTML = html
             element.style.left = `${(mapPosition.x + item.offset.x)* 100}%`
             element.style.top = `${(mapPosition.y + item.offset.y)* 100}%`
@@ -80,7 +83,7 @@ export class Map
             this.element.append(element)
 
             element.style.cursor = 'pointer'
-            element.addEventListener('click', () =>
+            const activateLocation = () =>
             {
                 if(item.worldPosition)
                 {
@@ -100,6 +103,15 @@ export class Map
                     })
                 }
                 this.game.modals.close()
+            }
+            element.addEventListener('click', activateLocation)
+            element.addEventListener('keydown', (event) =>
+            {
+                if(event.key === 'Enter' || event.key === ' ')
+                {
+                    event.preventDefault()
+                    activateLocation()
+                }
             })
         }
     }
