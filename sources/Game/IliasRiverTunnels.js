@@ -105,8 +105,14 @@ export class IliasRiverTunnels
         video.crossOrigin = 'anonymous'
         video.play().catch(() => {})
 
+        const maxAnisotropy = this.game.rendering?.renderer?.capabilities?.getMaxAnisotropy?.() ?? 16
         const videoTex = new THREE.VideoTexture(video)
         videoTex.colorSpace = THREE.SRGBColorSpace
+        videoTex.minFilter = THREE.LinearFilter
+        videoTex.magFilter = THREE.LinearFilter
+        videoTex.generateMipmaps = false
+        videoTex.anisotropy = maxAnisotropy
+        videoTex.needsUpdate = true
         const videoMat = new THREE.MeshBasicMaterial({ map: videoTex, side: THREE.DoubleSide })
 
         const videoScreen = new THREE.Mesh(
