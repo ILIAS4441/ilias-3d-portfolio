@@ -407,9 +407,10 @@ export class IliasVideoProjector
     {
         const size = 128
         const canvas = document.createElement('canvas')
-        canvas.width = size
-        canvas.height = size
+        canvas.width = size * 2
+        canvas.height = size * 2
         const ctx = canvas.getContext('2d')
+        ctx.scale(2, 2)
 
         // Rounded dark translucent background matching modern video players
         const r = 24
@@ -710,9 +711,10 @@ export class IliasVideoProjector
     createHeaderTexture(line1, line2, borderColor = '#f472b6', subColor = '#f9a8d4')
     {
         const canvas = document.createElement('canvas')
-        canvas.width = 640
-        canvas.height = 112
+        canvas.width = 1280
+        canvas.height = 224
         const ctx = canvas.getContext('2d')
+        ctx.scale(2, 2)
         ctx.fillStyle = '#141020'
         ctx.fillRect(0, 0, 640, 112)
         ctx.strokeStyle = borderColor
