@@ -234,12 +234,12 @@ export class IliasProjectStars
         const gate = new THREE.Group()
         gate.position.set(pos.x, pos.y || 0, pos.z + offsetZ)
 
-        const gatePillarL = new THREE.Mesh(new THREE.BoxGeometry(0.55, 2.8, 0.55), pillarMat)
-        gatePillarL.position.set(-5.0, 1.4, 0)
+        const gatePillarL = new THREE.Mesh(new THREE.BoxGeometry(0.55, 4.4, 0.55), pillarMat)
+        gatePillarL.position.set(-5.0, 0.6, 0)
         gate.add(gatePillarL)
 
-        const gatePillarR = new THREE.Mesh(new THREE.BoxGeometry(0.55, 2.8, 0.55), pillarMat)
-        gatePillarR.position.set(5.0, 1.4, 0)
+        const gatePillarR = new THREE.Mesh(new THREE.BoxGeometry(0.55, 4.4, 0.55), pillarMat)
+        gatePillarR.position.set(5.0, 0.6, 0)
         gate.add(gatePillarR)
 
         const gateBeam = new THREE.Mesh(

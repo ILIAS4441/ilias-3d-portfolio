@@ -8,7 +8,16 @@ export const WATER_BODIES = [
     { x: -74, z: 25, label: 'যমুনা নদী • Jamuna River', accent: '#38bdf8' },
     { x: 82, z: 42, label: 'কর্ণফুলী নদী • Karnaphuli River', accent: '#2dd4bf', mapOffset: { x: -0.04, y: 0 } },
     { x: 0, z: 72, label: 'সুরমা লেক • Surma Lake', accent: '#60a5fa', mapOffset: { x: 0.04, y: 0.03 } },
-    { x: -72, z: -76, label: 'শান্ত পুকুর • Calm Pool', accent: '#7dd3fc', mapOffset: { x: -0.05, y: 0.06 } }
+    { x: -72, z: -76, label: 'শান্ত পুকুর • Calm Pool', accent: '#7dd3fc', mapOffset: { x: -0.05, y: 0.06 } },
+    // Additional smaller ponds & water bodies
+    { x: 18, z: -38, label: 'শাপলা পুকুর • Shapla Pond', accent: '#38bdf8' },
+    { x: -42, z: -38, label: 'পদ্ম পুকুর • Lotus Pond', accent: '#60a5fa' },
+    { x: 56, z: -28, label: 'সবুজ পুকুর • Green Pond', accent: '#34d399' },
+    { x: -32, z: 54, label: 'মুক্তা পুকুর • Pearl Pond', accent: '#7dd3fc' },
+    { x: 54, z: 68, label: 'সোনালি পুকুর • Golden Pond', accent: '#2dd4bf' },
+    { x: -92, z: -22, label: 'রূপালী পুকুর • Silver Pond', accent: '#38bdf8' },
+    { x: 112, z: -32, label: 'তিতাস খাল • Titas Canal', accent: '#22d3ee' },
+    { x: -16, z: -102, label: 'শীতল পুকুর • Cool Pond', accent: '#60a5fa' }
 ]
 
 export class IliasWaterNames

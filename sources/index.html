@@ -275,6 +275,12 @@
             } else {
                 mountInsideMenu();
             }
+            window.iliasToggleDotsMenu = function (event) {
+                if (event) event.stopPropagation();
+                mountInsideMenu();
+                const isOpen = menu.style.display === 'flex' && getComputedStyle(menu).display === 'flex';
+                menu.style.display = isOpen ? 'none' : 'flex';
+            };
             document.addEventListener('click', (e) => {
                 if (e.target.closest('.js-navigation-item') || e.target.closest('.js-menu-trigger') || e.target.closest('.js-menu .js-close')) {
                     menu.style.display = 'none';
@@ -283,6 +289,8 @@
         })();
     </script>
     <style>
+        html.input-filter-modal #ilias-quick-nav,
+        html.input-filter-menu #ilias-quick-nav{opacity:0!important;pointer-events:none!important;}
         .ilias-nav-btn{border:none;color:#f1f5f9;font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,0.08);cursor:pointer;transition:background .15s,transform .1s;}
         .ilias-nav-btn:hover{background:rgba(255,255,255,0.2);transform:translateY(-1px);}
         .ilias-modal-backdrop{position:fixed;inset:0;z-index:99990;display:none;align-items:center;justify-content:center;background:rgba(10,10,16,0.7);backdrop-filter:blur(6px);font-family:'Nunito',sans-serif;}
@@ -598,7 +606,7 @@
                     </button>
 
                     <!-- Ilias Quick Projects (Three-Dot) -->
-                    <button class="item" type="button" title="Projects & Hire Me" aria-label="Projects and Hire Me" onclick="const m=document.getElementById('ilias-dots-menu');m.style.display=m.style.display==='flex'?'none':'flex';">
+                    <button class="item" type="button" title="Projects & Hire Me" aria-label="Projects and Hire Me" onclick="if(window.iliasToggleDotsMenu){window.iliasToggleDotsMenu(event);}else{const m=document.getElementById('ilias-dots-menu');m.style.display=m.style.display==='flex'?'none':'flex';}">
                         <div class="button-inner">
                             <div class="icon-container" style="color:#ffffff;font-size:24px;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;">
                                 ⋮

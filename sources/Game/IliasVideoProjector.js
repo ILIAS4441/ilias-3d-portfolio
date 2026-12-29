@@ -20,7 +20,7 @@ export class IliasVideoProjector
 
         const projector = new THREE.Group()
         projector.position.set(px, py, pz)
-        projector.scale.setScalar(0.62)
+        projector.scale.setScalar(0.72)
 
         const frameMat = new THREE.MeshBasicMaterial({ color: 0x161422 })
         const neonMat = new THREE.MeshBasicMaterial({ color: 0xf472b6 })
@@ -95,8 +95,14 @@ export class IliasVideoProjector
         video.play().catch(() => {})
         this.video = video
 
+        const maxAnisotropy = this.game.rendering?.renderer?.capabilities?.getMaxAnisotropy?.() ?? 16
         const videoTex = new THREE.VideoTexture(video)
         videoTex.colorSpace = THREE.SRGBColorSpace
+        videoTex.minFilter = THREE.LinearFilter
+        videoTex.magFilter = THREE.LinearFilter
+        videoTex.generateMipmaps = false
+        videoTex.anisotropy = maxAnisotropy
+        videoTex.needsUpdate = true
         const screen = new THREE.Mesh(
             new THREE.PlaneGeometry(11.2, 6.3),
             new THREE.MeshBasicMaterial({ map: videoTex, side: THREE.DoubleSide })
@@ -159,7 +165,7 @@ export class IliasVideoProjector
             },
             {
                 name: 'surma-lake-cinema-projector',
-                position: [0, 0, 88],
+                position: [16, 0, 56],
                 title: '🎬 সুরমা লেক • SURMA LAKE',
                 subtitle: 'MD ILIAS HOSSAIN • Surma Lake Cinema',
                 accent: '#60a5fa',
@@ -210,6 +216,11 @@ export class IliasVideoProjector
 
             const adTex = new THREE.VideoTexture(adVideo)
             adTex.colorSpace = THREE.SRGBColorSpace
+            adTex.minFilter = THREE.LinearFilter
+            adTex.magFilter = THREE.LinearFilter
+            adTex.generateMipmaps = false
+            adTex.anisotropy = maxAnisotropy
+            adTex.needsUpdate = true
 
             const adProj = this.createRiverProjector({
                 name: ad.name,
@@ -270,7 +281,7 @@ export class IliasVideoProjector
         const group = new THREE.Group()
         group.name = name
         group.position.set(position[0], position[1], position[2])
-        group.scale.setScalar(0.29)
+        group.scale.setScalar(0.36)
 
         const frameMat = new THREE.MeshBasicMaterial({ color: 0x0f172a })
         const neonMat = new THREE.MeshBasicMaterial({ color: accent })
