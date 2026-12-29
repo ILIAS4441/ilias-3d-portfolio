@@ -687,6 +687,7 @@ export class IliasVideoProjector
         {
             this.modalVideo.pause()
             this.modalVideo.src = ''
+            this.modalVideo.load()
             this.modalVideo = null
         }
 

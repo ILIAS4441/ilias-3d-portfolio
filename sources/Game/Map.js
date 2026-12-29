@@ -215,14 +215,20 @@ export class Map
     setTrigger()
     {
         const element = this.game.domElement.querySelector('.js-map-trigger')
+        if(!element)
+            return
         
-        element.addEventListener('click', (event) =>
+        element.addEventListener('click', () =>
         {
             this.game.modals.open('map')
         })
         element.addEventListener('keydown', (event) =>
         {
-            event.preventDefault()
+            if(event.key === 'Enter' || event.key === ' ')
+            {
+                event.preventDefault()
+                this.game.modals.open('map')
+            }
         })
     }
 
