@@ -95,14 +95,8 @@ export class IliasVideoProjector
         video.play().catch(() => {})
         this.video = video
 
-        const maxAnisotropy = this.game.rendering?.renderer?.capabilities?.getMaxAnisotropy?.() ?? 16
         const videoTex = new THREE.VideoTexture(video)
         videoTex.colorSpace = THREE.SRGBColorSpace
-        videoTex.minFilter = THREE.LinearFilter
-        videoTex.magFilter = THREE.LinearFilter
-        videoTex.generateMipmaps = false
-        videoTex.anisotropy = maxAnisotropy
-        videoTex.needsUpdate = true
         const screen = new THREE.Mesh(
             new THREE.PlaneGeometry(11.2, 6.3),
             new THREE.MeshBasicMaterial({ map: videoTex, side: THREE.DoubleSide })
@@ -216,11 +210,6 @@ export class IliasVideoProjector
 
             const adTex = new THREE.VideoTexture(adVideo)
             adTex.colorSpace = THREE.SRGBColorSpace
-            adTex.minFilter = THREE.LinearFilter
-            adTex.magFilter = THREE.LinearFilter
-            adTex.generateMipmaps = false
-            adTex.anisotropy = maxAnisotropy
-            adTex.needsUpdate = true
 
             const adProj = this.createRiverProjector({
                 name: ad.name,

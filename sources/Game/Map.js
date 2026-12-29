@@ -127,8 +127,8 @@ export class Map
             const name = body.label.split(' • ')[0]
             const mapPosition = this.worldToMap({ x: body.x, z: body.z })
             const offset = body.mapOffset ?? { x: 0, y: 0 }
-            const mapX = clamp(mapPosition.x + offset.x, 0, 1)
-            const mapY = clamp(mapPosition.y + offset.y, 0, 1)
+            const mapX = clamp(mapPosition.x + offset.x, 0.09, 0.91)
+            const mapY = clamp(mapPosition.y + offset.y, 0.07, 0.93)
 
             const element = document.createElement('div')
             element.classList.add('water-marker')
