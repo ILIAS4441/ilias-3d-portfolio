@@ -1,0 +1,157 @@
+{
+  "name": "E-commerce Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Order Form",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "NAME"
+            },
+            {
+              "fieldLabel": "PHONE"
+            },
+            {
+              "fieldLabel": "PRODUCT    "
+            },
+            {
+              "fieldLabel": "QTR"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.8,
+      "position": [
+        0,
+        0
+      ],
+      "id": "1b094607-d552-4de8-9b2e-9e11b341fc88",
+      "name": "On form submission",
+      "webhookId": "5b22f840-6f3c-4d25-89e5-307c20681bfa"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1IvxufB5-Ca5PvfIllCF_lr1MSWECbPGaZ_6QZWpsB0A",
+          "mode": "list",
+          "cachedResultName": "Order Tracker",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IvxufB5-Ca5PvfIllCF_lr1MSWECbPGaZ_6QZWpsB0A/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IvxufB5-Ca5PvfIllCF_lr1MSWECbPGaZ_6QZWpsB0A/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "DATE": "={{ $json.submittedAt }}",
+            "NAME": "={{ $json.NAME }}",
+            "PHONE": "={{ $json.PHONE }}",
+            "PRODUCT": "={{ $json['PRODUCT    '] }}",
+            "QTR": "={{ $json.QTR }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "DATE",
+              "displayName": "DATE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "NAME",
+              "displayName": "NAME",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "PHONE",
+              "displayName": "PHONE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "PRODUCT",
+              "displayName": "PRODUCT",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "QTR",
+              "displayName": "QTR",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        0
+      ],
+      "id": "492b5618-c336-4cb5-af52-ab60ff3c668f",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GLG4Z6Lu7VSs47P9",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "1f6c41ab-518a-48da-9ffa-96f27dd4d625",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "07462993bf3ea11001f8cff8836fb5471548875eca2a663f0aa0f09a0d5dfa47"
+  },
+  "nodeGroups": [],
+  "id": "DWMSP1m7mNIAEkWg",
+  "tags": []
+}

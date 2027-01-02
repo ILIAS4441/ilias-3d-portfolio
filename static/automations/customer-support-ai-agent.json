@@ -1,0 +1,161 @@
+{
+  "name": "Customer Support AI Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "855427da-f09e-4bd7-b192-64eeed5a4c0f",
+      "name": "When chat message received",
+      "webhookId": "d94c0c7d-c0fb-4d80-a34c-9aeeae361dca"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "তুমি একজন ভদ্র কাস্টমার সাপোর্ট সহকারী। সবসময় সহজ বাংলায় সংক্ষিপ্ত উত্তর দেবে।"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "dbaa3f71-7510-42ad-9e12-92bea9d92f63",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        96,
+        208
+      ],
+      "id": "1658d66c-06bc-4859-aca3-95f747ed1273",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 8
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        240,
+        208
+      ],
+      "id": "ed7bb874-74c4-46c9-93eb-3002b64aa15c",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1w28HZMTdX5TfJbsJK8Dv2-wi-xJT9yS1tqZ7pm1SxR8",
+          "mode": "list",
+          "cachedResultName": "Test Lead Tracker",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1w28HZMTdX5TfJbsJK8Dv2-wi-xJT9yS1tqZ7pm1SxR8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1w28HZMTdX5TfJbsJK8Dv2-wi-xJT9yS1tqZ7pm1SxR8/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        384,
+        208
+      ],
+      "id": "b80cd9dc-ce47-4920-8c17-bc66bc6b8600",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GLG4Z6Lu7VSs47P9",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "8e9d0f0c-b11f-4207-bb40-618aa0ad5744",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "07462993bf3ea11001f8cff8836fb5471548875eca2a663f0aa0f09a0d5dfa47"
+  },
+  "nodeGroups": [],
+  "id": "CEtdZcWVZBLDB8te",
+  "tags": []
+}

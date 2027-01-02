@@ -1,0 +1,184 @@
+{
+  "name": "Leads to Google Sheets",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Contact Form",
+        "formDescription": " আপনার নাম ও ফোন নম্বর দিন, আমরা শীঘ্রই যোগাযোগ করব",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "NAME"
+            },
+            {
+              "fieldLabel": "PHONE"
+            },
+            {
+              "fieldLabel": " MESSAGE",
+              "fieldType": "textarea"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.8,
+      "position": [
+        0,
+        0
+      ],
+      "id": "1f367f46-75dd-4bb7-9b5b-d8d5f2cf703b",
+      "name": "On form submission",
+      "webhookId": "b543bf51-9f68-41aa-aa35-11b9a71c2937"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1w28HZMTdX5TfJbsJK8Dv2-wi-xJT9yS1tqZ7pm1SxR8",
+          "mode": "list",
+          "cachedResultName": "Test Lead Tracker",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1w28HZMTdX5TfJbsJK8Dv2-wi-xJT9yS1tqZ7pm1SxR8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1w28HZMTdX5TfJbsJK8Dv2-wi-xJT9yS1tqZ7pm1SxR8/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "NAME": "={{ $json.NAME }}",
+            "DATE": "={{ $json.submittedAt }}",
+            "PHONE": "={{ $json.PHONE }}",
+            "MESSAGE": "={{ $json[' MESSAGE'] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "DATE",
+              "displayName": "DATE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "NAME",
+              "displayName": "NAME",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "PHONE",
+              "displayName": "PHONE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "MESSAGE",
+              "displayName": "MESSAGE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        0
+      ],
+      "id": "b98bde26-b08a-4738-823b-882e00519889",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GLG4Z6Lu7VSs47P9",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "subject": "নতুন লিড এসেছে",
+        "message": "=নতুন একজন কাস্টমার যোগাযোগ করেছেন।  নাম: {{ $json.NAME }} ফোন: {{ $json.PHONE }} মেসেজ: {{ $json.MESSAGE }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.3,
+      "position": [
+        448,
+        0
+      ],
+      "id": "3b440298-d230-47bb-b8a1-e69f79c443b6",
+      "name": "Create a draft",
+      "webhookId": "f4834f21-853f-48f5-aa8b-926c26b395a3",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "s7UNQpiz2XhkuiIL",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Create a draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "93bd7577-ba1e-4469-9abe-248bd6ed61a6",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "07462993bf3ea11001f8cff8836fb5471548875eca2a663f0aa0f09a0d5dfa47"
+  },
+  "nodeGroups": [],
+  "id": "G1YcynyXY5Ysp4c4",
+  "tags": []
+}

@@ -1,0 +1,154 @@
+{
+  "name": "Invoice Tracker",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Invoice Form",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "COMPANY"
+            },
+            {
+              "fieldLabel": "INVOICE_NO"
+            },
+            {
+              "fieldLabel": "AMOUNT"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.8,
+      "position": [
+        0,
+        0
+      ],
+      "id": "ef6644ae-9402-4a95-9a7d-23f262d2ca71",
+      "name": "On form submission",
+      "webhookId": "268d7396-7913-45bb-bb0f-fe4aa20787e7"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1IvxufB5-Ca5PvfIllCF_lr1MSWECbPGaZ_6QZWpsB0A",
+          "mode": "list",
+          "cachedResultName": "Order Tracker",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IvxufB5-Ca5PvfIllCF_lr1MSWECbPGaZ_6QZWpsB0A/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 569114185,
+          "mode": "list",
+          "cachedResultName": "Invoice Tracker",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IvxufB5-Ca5PvfIllCF_lr1MSWECbPGaZ_6QZWpsB0A/edit#gid=569114185"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "DATE": "={{ $json.submittedAt }}",
+            "COMPANY": "={{ $json.COMPANY }}",
+            "INVOICE-NO": "={{ $json.INVOICE_NO }}",
+            "AMOUNT": "={{ $json.AMOUNT }}",
+            "STATUS": "Pending Review"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "DATE",
+              "displayName": "DATE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "COMPANY",
+              "displayName": "COMPANY",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "INVOICE-NO",
+              "displayName": "INVOICE-NO",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "AMOUNT",
+              "displayName": "AMOUNT",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "STATUS",
+              "displayName": "STATUS",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        0
+      ],
+      "id": "a28b5228-b2f4-4561-80fa-b5fcc282f63e",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GLG4Z6Lu7VSs47P9",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "c84cb744-f2a8-4495-afbe-7f0cb249b155",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "07462993bf3ea11001f8cff8836fb5471548875eca2a663f0aa0f09a0d5dfa47"
+  },
+  "nodeGroups": [],
+  "id": "YhHD2sPL4y4lYeXr",
+  "tags": []
+}
